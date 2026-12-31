@@ -1,0 +1,1858 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>Trigonometría Interactiva · Razones Trigonométricas</title>
+<style>
+/* ==========================================================================
+   VARIABLES DE DISEÑO, PALETA PEDAGÓGICA Y TEMAS CLARO / OSCURO
+   ========================================================================== */
+:root {
+  color-scheme: light;
+  --bg: #eef0ff;
+  --card: #ffffff;
+  --st: #f6f7ff;
+  --bd: #dce0f7;
+  --tx: #1e2238;
+  --mut: #5c6384;
+  --ac: #6d4aff;
+  --ac2: #a855f7;
+  --sh: 0 8px 24px rgba(58, 42, 130, 0.09);
+
+  --col-co: #ef4444;
+  --bg-co: rgba(239, 68, 68, 0.12);
+  --col-ca: #3b82f6;
+  --bg-ca: rgba(59, 130, 246, 0.12);
+  --col-tan: #10b981;
+  --bg-tan: rgba(16, 185, 129, 0.13);
+  --col-h: #7c3aed;
+  --bg-h: rgba(124, 58, 237, 0.12);
+  --col-ang: #d97706;
+  --bg-ang: rgba(217, 119, 6, 0.14);
+
+  --ok: #059669;
+  --warn: #d97706;
+  --err: #e11d48;
+  --svg-bg: #fafbff;
+  --svg-grid: #e2e6f8;
+  --svg-axis: #94a3b8;
+  --svg-pill-bg: #ffffff;
+
+  --ui-scale: 1;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f111a;
+  --card: #181c2c;
+  --st: #20253a;
+  --bd: #2e3552;
+  --tx: #f1f4ff;
+  --mut: #9ca5c9;
+  --ac: #8b6dff;
+  --ac2: #c084fc;
+  --sh: 0 10px 28px rgba(0, 0, 0, 0.42);
+
+  --col-co: #f87171;
+  --bg-co: rgba(248, 113, 113, 0.18);
+  --col-ca: #60a5fa;
+  --bg-ca: rgba(96, 165, 250, 0.18);
+  --col-tan: #34d399;
+  --bg-tan: rgba(52, 211, 153, 0.18);
+  --col-h: #a78bfa;
+  --bg-h: rgba(167, 139, 250, 0.18);
+  --col-ang: #fbbf24;
+  --bg-ang: rgba(251, 191, 36, 0.18);
+
+  --ok: #34d399;
+  --warn: #fbbf24;
+  --err: #fb7185;
+  --svg-bg: #131726;
+  --svg-grid: #252c44;
+  --svg-axis: #64748b;
+  --svg-pill-bg: #1c2236;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--tx);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.44;
+  touch-action: pan-y;
+  overflow-x: hidden;
+  min-height: 100%;
+  font-size: calc(16px * var(--ui-scale));
+}
+
+.app-wrap {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 10px 14px 28px;
+}
+
+/* ENCABEZADO */
+.hero {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  background: linear-gradient(120deg, #6d4aff, #a855f7 52%, #ff4fa3);
+  color: #ffffff;
+  border-radius: 18px;
+  padding: 10px 16px;
+  box-shadow: var(--sh);
+  margin-bottom: 10px;
+}
+.hero .lg {
+  font-size: 1.5rem;
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 12px;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  font-weight: 900;
+}
+.hero-txt h1 {
+  margin: 0;
+  font-size: clamp(1.06rem, 2.5vw, 1.45rem);
+  font-weight: 900;
+  letter-spacing: -0.2px;
+}
+.hero-txt p {
+  margin: 2px 0 0;
+  opacity: 0.94;
+  font-size: clamp(0.76rem, 1.8vw, 0.9rem);
+  font-weight: 600;
+}
+.hero-btns {
+  margin-left: auto;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.icon-btn {
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 800;
+  padding: 6px 11px;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  color: #fff;
+  border-radius: 10px;
+  cursor: pointer;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: background 0.15s, transform 0.1s;
+}
+.icon-btn:hover { background: rgba(255, 255, 255, 0.32); }
+.icon-btn:active { transform: scale(0.96); }
+
+/* CONTROL GLOBAL A- / A+ */
+.ui-zoom-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  border-radius: 10px;
+  padding: 2px 6px;
+}
+.ui-zoom-btn {
+  font: inherit;
+  font-weight: 900;
+  font-size: 0.85rem;
+  padding: 3px 9px;
+  min-height: 30px;
+  min-width: 34px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  cursor: pointer;
+}
+.ui-zoom-btn:hover { background: rgba(255, 255, 255, 0.35); }
+.ui-zoom-pct {
+  font-size: 0.82rem;
+  font-weight: 900;
+  color: #fff;
+  min-width: 44px;
+  text-align: center;
+}
+
+/* NAVEGACIÓN DE 4 PESTAÑAS */
+.tabs-nav {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.tab-btn {
+  font: inherit;
+  font-weight: 800;
+  font-size: clamp(0.82rem, 1.7vw, 0.96rem);
+  padding: 10px 8px;
+  border-radius: 14px;
+  border: 2px solid var(--bd);
+  background: var(--card);
+  color: var(--tx);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 46px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+  transition: all 0.16s;
+  text-align: center;
+}
+.tab-btn:hover:not(.active) { border-color: var(--ac); transform: translateY(-1px); }
+.tab-btn.active {
+  background: linear-gradient(120deg, #6d4aff, #9333ea);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 5px 15px rgba(109, 74, 255, 0.32);
+}
+@media (max-width: 720px) {
+  .tabs-nav { grid-template-columns: repeat(2, 1fr); gap: 6px; }
+  .tab-btn { padding: 8px 6px; font-size: 0.82rem; min-height: 42px; }
+}
+
+.tab-panel { display: none; animation: fadeIn 0.2s ease-out; }
+.tab-panel.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+/* COMPONENTES GENERALES */
+.card {
+  background: var(--card);
+  border: 1.5px solid var(--bd);
+  border-radius: 18px;
+  padding: 14px;
+  box-shadow: var(--sh);
+}
+button.btn {
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  border-radius: 11px;
+  border: 1.8px solid var(--bd);
+  background: var(--card);
+  color: var(--tx);
+  padding: 7px 13px;
+  font-size: 0.88rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 38px;
+  transition: transform 0.1s, background 0.15s, border-color 0.15s;
+}
+button.btn:hover:not(:disabled) { border-color: var(--ac); }
+button.btn:active:not(:disabled) { transform: scale(0.96); }
+button.btn.p { background: linear-gradient(120deg, #6d4aff, #9333ea); color: #fff; border-color: transparent; }
+button.btn.ok { background: linear-gradient(120deg, #059669, #10b981); color: #fff; border-color: transparent; }
+button.btn.warn { background: linear-gradient(120deg, #d97706, #f59e0b); color: #fff; border-color: transparent; }
+button.btn.sec { background: var(--st); }
+button.btn:disabled { opacity: 0.45; cursor: default; }
+
+select.styled-select {
+  background-color: var(--card);
+  color: var(--tx);
+  color-scheme: light dark;
+  border: 1.8px solid var(--bd);
+  border-radius: 11px;
+  padding: 7px 10px;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  min-height: 38px;
+  cursor: pointer;
+  max-width: 100%;
+}
+select.styled-select option,
+select.styled-select optgroup {
+  background-color: var(--card);
+  color: var(--tx);
+}
+
+.frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  line-height: 1.15;
+  margin: 0 4px;
+  font-weight: 800;
+}
+.frac .num {
+  padding: 0 7px 3px;
+  border-bottom: 2.2px solid currentColor;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+.frac .den {
+  padding: 3px 7px 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+
+.c-co { color: var(--col-co); }
+.c-ca { color: var(--col-ca); }
+.c-tan { color: var(--col-tan); }
+.c-h { color: var(--col-h); }
+.c-ang { color: var(--col-ang); }
+
+.pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 10px;
+  border-radius: 99px;
+  font-size: 0.8rem;
+  font-weight: 900;
+}
+.pill-co { background: var(--bg-co); color: var(--col-co); }
+.pill-ca { background: var(--bg-ca); color: var(--col-ca); }
+.pill-tan { background: var(--bg-tan); color: var(--col-tan); }
+.pill-h { background: var(--bg-h); color: var(--col-h); }
+.pill-ang { background: var(--bg-ang); color: var(--col-ang); }
+
+/* PESTAÑA 1: CIRCUNFERENCIA UNITARIA AL 100% DEL ANCHO */
+.uc-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  align-items: start;
+}
+.uc-top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.mode-switch {
+  display: inline-flex;
+  background: var(--st);
+  border: 1.8px solid var(--bd);
+  border-radius: 12px;
+  padding: 3px;
+  gap: 3px;
+}
+.mode-switch button {
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 800;
+  padding: 6px 12px;
+  border-radius: 9px;
+  border: none;
+  background: transparent;
+  color: var(--mut);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.mode-switch button.active {
+  background: var(--ac);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(109, 74, 255, 0.3);
+}
+.uc-toggles { display: flex; flex-wrap: wrap; gap: 5px; }
+.uc-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 10px;
+  background: var(--st);
+  border: 1.5px solid var(--bd);
+  cursor: pointer;
+  user-select: none;
+}
+.uc-toggle input { accent-color: var(--ac); width: 15px; height: 15px; cursor: pointer; }
+
+.uc-cam-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--st);
+  border: 1.5px solid var(--bd);
+  border-radius: 12px;
+  padding: 6px 10px;
+  margin-bottom: 8px;
+}
+.uc-cam-group { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.cam-btn {
+  font: inherit;
+  font-weight: 800;
+  font-size: 0.82rem;
+  padding: 5px 11px;
+  border-radius: 9px;
+  border: 1.6px solid var(--bd);
+  background: var(--card);
+  color: var(--tx);
+  cursor: pointer;
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.cam-btn:hover { border-color: var(--ac); }
+.cam-btn.active {
+  background: var(--col-tan);
+  color: #fff;
+  border-color: transparent;
+}
+.zoom-readout {
+  font-size: 0.82rem;
+  font-weight: 900;
+  color: var(--ac);
+  min-width: 46px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.cam-hint { font-size: 0.78rem; font-weight: 700; color: var(--mut); }
+
+.uc-svg-wrap {
+  background: var(--svg-bg);
+  border: 2px solid var(--bd);
+  border-radius: 16px;
+  padding: 6px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+svg#unitCircleSvg {
+  width: 100%;
+  height: auto;
+  min-height: 460px;
+  max-height: 580px;
+  display: block;
+  user-select: none;
+  touch-action: none;
+  cursor: grab;
+}
+svg#unitCircleSvg.panning { cursor: grabbing; }
+@media (max-width: 600px) {
+  svg#unitCircleSvg { min-height: 315px; max-height: 390px; }
+}
+
+/* MODO PANTALLA COMPLETA PEDAGÓGICO (CON DESLIZADOR Y VALORES) */
+.uc-svg-wrap.fs-uc {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  width: 100vw;
+  height: 100vh;
+  border-radius: 0;
+  border: none;
+  padding: 10px 14px;
+  background: var(--svg-bg);
+  justify-content: space-between;
+}
+.uc-svg-wrap.fs-uc svg#unitCircleSvg {
+  width: 100%;
+  flex: 1 1 auto;
+  max-height: calc(100vh - 95px);
+}
+.fs-uc-close {
+  display: none;
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  z-index: 9999;
+  font: inherit;
+  font-weight: 900;
+  font-size: 0.95rem;
+  padding: 8px 16px;
+  border-radius: 12px;
+  border: 2px solid var(--bd);
+  background: var(--ac);
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+}
+.uc-svg-wrap.fs-uc .fs-uc-close { display: inline-flex; align-items: center; gap: 6px; }
+.fs-uc-bar {
+  display: none;
+  width: 100%;
+  background: var(--card);
+  border: 2px solid var(--bd);
+  border-radius: 14px;
+  padding: 8px 14px;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+.uc-svg-wrap.fs-uc .fs-uc-bar { display: flex; }
+.fs-uc-bar input[type="range"] { flex: 1; min-width: 160px; height: 10px; accent-color: var(--ac); cursor: pointer; }
+.fs-uc-vals { display: flex; gap: 10px; flex-wrap: wrap; font-weight: 900; font-size: 0.98rem; }
+
+.uc-handle-zone { cursor: grab; touch-action: none; }
+.uc-handle-zone:active { cursor: grabbing; }
+
+.uc-controls {
+  margin-top: 10px;
+  background: var(--st);
+  border: 1.5px solid var(--bd);
+  border-radius: 14px;
+  padding: 10px 14px;
+}
+.slider-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.slider-row label {
+  font-weight: 900;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  color: var(--col-ang);
+}
+.slider-row input[type="range"] {
+  flex: 1;
+  height: 10px;
+  accent-color: var(--ac);
+  cursor: pointer;
+}
+.quick-angles { display: flex; flex-wrap: wrap; gap: 6px; }
+.ang-chip {
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 800;
+  padding: 5px 10px;
+  border-radius: 9px;
+  border: 1.5px solid var(--bd);
+  background: var(--card);
+  color: var(--tx);
+  cursor: pointer;
+  min-width: 44px;
+}
+.ang-chip:hover { border-color: var(--ac); }
+.ang-chip.active { background: var(--col-ang); color: #fff; border-color: transparent; }
+
+/* BARRA DE FILTROS Y NAVEGACIÓN (PESTAÑAS 2, 3 Y 4) */
+.prob-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 12px;
+}
+.filter-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.filter-btn {
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 800;
+  padding: 6px 13px;
+  border-radius: 99px;
+  border: 1.8px solid var(--bd);
+  background: var(--card);
+  color: var(--tx);
+  cursor: pointer;
+  min-height: 36px;
+}
+.filter-btn.active { background: var(--ac); color: #fff; border-color: transparent; }
+.filter-btn.f-sen.active { background: var(--col-co); }
+.filter-btn.f-cos.active { background: var(--col-ca); }
+.filter-btn.f-tan.active { background: var(--col-tan); }
+
+.nav-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+.nav-row select { flex: 1; min-width: 220px; }
+.nav-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+
+.prob-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 14px;
+  align-items: start;
+}
+@media (max-width: 900px) { .prob-grid { grid-template-columns: 1fr; } }
+
+.scene-card { display: flex; flex-direction: column; gap: 10px; }
+.scene-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
+.scene-title { margin: 0; font-size: 1.12rem; font-weight: 900; color: var(--ac); }
+.prob-statement {
+  background: var(--st);
+  border: 1.5px solid var(--bd);
+  border-radius: 13px;
+  padding: 12px 15px;
+  font-size: 1.04rem;
+  font-weight: 700;
+  margin: 0;
+}
+.scene-svg-box {
+  background: var(--svg-bg);
+  border: 2px solid var(--bd);
+  border-radius: 15px;
+  overflow: hidden;
+  width: 100%;
+}
+.scene-svg-box svg { width: 100%; height: auto; display: block; }
+
+/* PESTAÑA 2: EXPERIENCIA GUIADA */
+.steps-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.steps-list { display: flex; flex-direction: column; gap: 9px; }
+.step-item {
+  background: var(--st);
+  border: 1.8px solid var(--bd);
+  border-radius: 14px;
+  padding: 11px 14px;
+  animation: popIn 0.22s ease-out both;
+}
+.step-item.final { border-color: var(--ok); background: rgba(5, 150, 105, 0.08); }
+@keyframes popIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+.step-tag { font-size: 0.78rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.4px; color: var(--ac); margin-bottom: 5px; }
+.step-line { font-size: 1.06rem; font-weight: 800; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 4px 0; }
+.step-note { font-size: 0.88rem; font-weight: 600; color: var(--mut); margin-top: 4px; }
+.sohcahtoa-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  background: var(--st);
+  border: 1.5px solid var(--bd);
+  border-radius: 12px;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+  font-size: 0.88rem;
+  font-weight: 800;
+}
+
+/* PESTAÑA 3: PRÁCTICA INTERACTIVA */
+.stage-box {
+  background: var(--st);
+  border: 2px solid var(--bd);
+  border-radius: 15px;
+  padding: 12px;
+  margin-bottom: 10px;
+  transition: opacity 0.2s, border-color 0.2s;
+}
+.stage-box.active-stage { border-color: var(--ac); }
+.stage-box.done-stage { border-color: var(--ok); background: rgba(5, 150, 105, 0.06); }
+.stage-box.locked-stage { opacity: 0.5; pointer-events: none; }
+.stage-title { font-size: 0.9rem; font-weight: 900; color: var(--ac); margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.stage-box.done-stage .stage-title { color: var(--ok); }
+.chips-tray { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; align-items: center; }
+.drag-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 14px;
+  border-radius: 11px;
+  font-weight: 900;
+  font-size: 0.96rem;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  border: 2.2px solid var(--ac);
+  background: var(--card);
+  color: var(--tx);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+}
+.drag-chip:active { cursor: grabbing; transform: scale(1.06); }
+.drag-chip.selected { transform: scale(1.07); box-shadow: 0 0 0 3.5px var(--ac); }
+.drag-chip.used { opacity: 0.35; pointer-events: none; }
+.drag-chip.ch-co { border-color: var(--col-co); color: var(--col-co); background: var(--bg-co); }
+.drag-chip.ch-ca { border-color: var(--col-ca); color: var(--col-ca); background: var(--bg-ca); }
+.drag-chip.ch-h  { border-color: var(--col-h);  color: var(--col-h);  background: var(--bg-h); }
+.drag-chip.ch-ang { border-color: var(--col-ang); color: var(--col-ang); background: var(--bg-ang); }
+
+.slots-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 8px; }
+.slot-group { display: flex; flex-direction: column; align-items: center; gap: 4px; background: var(--card); border: 1.5px solid var(--bd); border-radius: 12px; padding: 8px 10px; flex: 1; min-width: 110px; }
+.slot-desc { font-size: 0.78rem; font-weight: 800; color: var(--mut); text-align: center; }
+.drop-slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 68px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 2.2px dashed var(--ac);
+  background: rgba(109, 74, 255, 0.08);
+  color: var(--ac);
+  font-weight: 900;
+  font-size: 0.96rem;
+  cursor: pointer;
+}
+.drop-slot.over { transform: scale(1.08); border-style: solid; background: rgba(109, 74, 255, 0.2); }
+.drop-slot.filled { border-style: solid; border-color: var(--ok); background: var(--ok); color: #fff; }
+.drop-slot.shake { animation: shakeAnim 0.34s; border-color: var(--err); }
+@keyframes shakeAnim { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+
+.ratio-choices { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.ratio-choice-btn { flex: 1; min-width: 85px; font: inherit; font-weight: 900; font-size: 0.98rem; padding: 9px; border-radius: 11px; border: 2px solid var(--bd); background: var(--card); color: var(--tx); cursor: pointer; }
+.ratio-choice-btn.correct { background: var(--ok); color: #fff; border-color: transparent; }
+.ratio-choice-btn.wrong { background: var(--err); color: #fff; border-color: transparent; }
+.eq-builder { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px; font-size: 1.08rem; font-weight: 900; padding: 10px; background: var(--card); border: 1.5px solid var(--bd); border-radius: 12px; margin-top: 8px; }
+.iso-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 8px 0 12px; }
+.iso-btn { font: inherit; font-weight: 800; font-size: 0.92rem; padding: 10px 8px; border-radius: 12px; border: 2px solid var(--bd); background: var(--card); color: var(--tx); cursor: pointer; display: flex; align-items: center; justify-content: center; min-height: 54px; }
+.iso-btn.correct { border-color: var(--ok); background: rgba(5, 150, 105, 0.14); color: var(--ok); }
+.iso-btn.wrong { border-color: var(--err); background: rgba(225, 29, 72, 0.12); color: var(--err); }
+
+/* PESTAÑA 4: MODO RETO */
+.stats-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
+@media (max-width: 640px) { .stats-strip { grid-template-columns: repeat(2, 1fr); } }
+.stat-box { background: var(--card); border: 1.5px solid var(--bd); border-radius: 14px; padding: 9px 11px; text-align: center; box-shadow: var(--sh); }
+.stat-box .s-lbl { font-size: 0.74rem; font-weight: 800; color: var(--mut); text-transform: uppercase; }
+.stat-box .s-val { font-size: 1.3rem; font-weight: 900; color: var(--ac); }
+.ans-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+.ans-input { flex: 1; min-width: 130px; font: inherit; font-size: 1.08rem; font-weight: 800; padding: 9px 12px; border-radius: 11px; border: 2px solid var(--bd); background: var(--card); color: var(--tx); min-height: 44px; }
+.ans-input:focus { outline: none; border-color: var(--ac); }
+.feedback-box { margin-top: 10px; border-radius: 13px; padding: 10px 13px; font-size: 0.92rem; font-weight: 700; display: none; }
+.feedback-box.show { display: block; animation: popIn 0.2s ease-out; }
+.feedback-box.ok { background: rgba(5, 150, 105, 0.13); border: 1.8px solid var(--ok); color: var(--ok); }
+.feedback-box.warn { background: rgba(217, 119, 6, 0.14); border: 1.8px solid var(--warn); color: var(--tx); }
+.feedback-box.err { background: rgba(225, 29, 72, 0.13); border: 1.8px solid var(--err); color: var(--tx); }
+.inline-confirm { margin-top: 8px; background: var(--st); border: 1.8px solid var(--err); border-radius: 12px; padding: 9px 12px; display: none; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 0.88rem; font-weight: 800; }
+.inline-confirm.show { display: flex; }
+
+/* MODAL CALCULADORA */
+.modal-backdrop { position: fixed; inset: 0; background: rgba(10, 12, 24, 0.62); backdrop-filter: blur(4px); z-index: 9000; display: none; align-items: center; justify-content: center; padding: 14px; }
+.modal-backdrop.open { display: flex; }
+.calc-modal { background: var(--card); border: 2px solid var(--ac); border-radius: 20px; width: 100%; max-width: 340px; padding: 14px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35); }
+.calc-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.calc-head h3 { margin: 0; font-size: 1rem; color: var(--ac); }
+.calc-screen { background: var(--st); border: 1.8px solid var(--bd); border-radius: 12px; padding: 10px 12px; text-align: right; margin-bottom: 10px; min-height: 64px; display: flex; flex-direction: column; justify-content: center; }
+.calc-expr { font-size: 0.82rem; color: var(--mut); font-weight: 700; min-height: 18px; word-break: break-all; }
+.calc-res { font-size: 1.48rem; font-weight: 900; color: var(--tx); word-break: break-all; }
+.calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.c-key { font: inherit; font-weight: 800; font-size: 0.96rem; padding: 11px 6px; border-radius: 11px; border: 1.5px solid var(--bd); background: var(--st); color: var(--tx); cursor: pointer; min-height: 44px; }
+.c-key:active { transform: scale(0.95); }
+.c-key.trig { background: rgba(109, 74, 255, 0.14); color: var(--ac); border-color: var(--ac); font-size: 0.86rem; }
+.c-key.op { background: rgba(217, 119, 6, 0.14); color: var(--col-ang); }
+.c-key.eq { background: linear-gradient(120deg, #6d4aff, #9333ea); color: #fff; border-color: transparent; grid-column: span 2; }
+.c-key.clr { background: rgba(225, 29, 72, 0.14); color: var(--err); }
+
+#dragGhost {
+  position: fixed; pointer-events: none; z-index: 9999; padding: 7px 14px; border-radius: 11px;
+  font-weight: 900; font-size: 0.96rem; border: 2.2px solid var(--ac); background: var(--card);
+  color: var(--tx); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28); transform: translate(-50%, -50%) scale(1.08); display: none;
+}
+</style>
+</head>
+<body>
+
+<div class="app-wrap">
+  <header class="hero">
+    <div class="lg">📐</div>
+    <div class="hero-txt">
+      <h1>Trigonometría Interactiva · Razones Trigonométricas</h1>
+      <p>Circunferencia unitaria con zoom, SOH-CAH-TOA paso a paso, taller manipulativo y 60 retos ilustrados</p>
+    </div>
+    <div class="hero-btns">
+      <div class="ui-zoom-group" title="Tamaño de letra para proyección">
+        <button type="button" class="ui-zoom-btn" id="uiZoomOut">A−</button>
+        <span class="ui-zoom-pct" id="uiZoomPct">100%</span>
+        <button type="button" class="ui-zoom-btn" id="uiZoomIn">A+</button>
+      </div>
+      <button type="button" class="icon-btn" id="btnOpenCalc" title="Abrir calculadora trigonométrica">🧮 Calc</button>
+      <button type="button" class="icon-btn" id="btnSound" title="Sonido">🔊</button>
+      <button type="button" class="icon-btn" id="btnTheme" title="Tema claro/oscuro">🌓</button>
+      <button type="button" class="icon-btn" id="btnFull" title="Pantalla completa">⛶</button>
+    </div>
+  </header>
+
+  <nav class="tabs-nav" role="tablist">
+    <button type="button" class="tab-btn active" data-tab="uc">⭕ 1. Circunferencia Unitaria</button>
+    <button type="button" class="tab-btn" data-tab="guided">📖 2. Experiencia Guiada</button>
+    <button type="button" class="tab-btn" data-tab="practice">🖐️ 3. Práctica Interactiva</button>
+    <button type="button" class="tab-btn" data-tab="challenge">🏆 4. Modo Reto · Solo</button>
+  </nav>
+
+  <!-- PESTAÑA 1: CIRCUNFERENCIA UNITARIA AL 100% -->
+  <section id="tab-uc" class="tab-panel active">
+    <div class="uc-grid">
+      <div class="card">
+        <div class="uc-top-bar">
+          <div class="mode-switch">
+            <button type="button" id="ucMode90" class="active">Primer cuadrante (0°–90°)</button>
+            <button type="button" id="ucMode360">Vuelta completa (0°–360°)</button>
+          </div>
+          <div class="uc-toggles">
+            <label class="uc-toggle c-h"><input type="checkbox" id="chkTri" checked> Triángulo CO/CA/H</label>
+            <label class="uc-toggle c-tan"><input type="checkbox" id="chkTan" checked> Tangente</label>
+            <label class="uc-toggle"><input type="checkbox" id="chkLbl" checked> Etiquetas</label>
+            <label class="uc-toggle"><input type="checkbox" id="chkGrid" checked> Cuadrícula</label>
+          </div>
+        </div>
+
+        <div class="uc-cam-bar">
+          <div class="uc-cam-group">
+            <button type="button" class="cam-btn" id="ucZoomOut">−</button>
+            <span class="zoom-readout" id="ucZoomPct">100%</span>
+            <button type="button" class="cam-btn" id="ucZoomIn">+</button>
+            <button type="button" class="cam-btn" id="ucZoomReset">🎯 100%</button>
+            <button type="button" class="cam-btn" id="ucAutoTan">🔭 Auto-zoom tan</button>
+            <button type="button" class="cam-btn" id="ucFsBtn" style="background:var(--ac);color:#fff;border-color:transparent;">⛶ Ampliar círculo</button>
+          </div>
+          <span class="cam-hint">🖱️ Rueda / 🤏 Pellizca · Arrastra fondo para mover</span>
+        </div>
+
+        <div class="uc-svg-wrap" id="ucSvgWrap">
+          <button type="button" class="fs-uc-close" id="ucFsClose">✕ Salir de pantalla completa</button>
+          <svg id="unitCircleSvg" viewBox="0 0 660 540" aria-label="Circunferencia unitaria interactiva"></svg>
+          <div class="fs-uc-bar">
+            <label for="fsUcSlider" style="font-weight:900;color:var(--col-ang);white-space:nowrap;">θ = <span id="fsUcDeg">30°</span></label>
+            <input type="range" id="fsUcSlider" min="0" max="90" step="1" value="30">
+            <div class="fs-uc-vals">
+              <span class="c-co" id="fsValSin">sen = 0.5000</span>
+              <span class="c-ca" id="fsValCos">cos = 0.8660</span>
+              <span class="c-tan" id="fsValTan">tan = 0.5774</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="uc-controls">
+          <div class="slider-row">
+            <label for="ucSlider">Ángulo θ = <span id="ucSliderVal">30°</span></label>
+            <input type="range" id="ucSlider" min="0" max="90" step="1" value="30">
+          </div>
+          <div class="quick-angles" id="ucQuickAngles"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PESTAÑA 2: EXPERIENCIA GUIADA -->
+  <section id="tab-guided" class="tab-panel">
+    <div class="card prob-toolbar">
+      <div class="filter-bar" id="guidedFilters"></div>
+      <div class="nav-row">
+        <select class="styled-select" id="guidedSelect"></select>
+        <div class="nav-btns">
+          <button type="button" class="btn sec" id="gPrev">◀ Anterior</button>
+          <button type="button" class="btn sec" id="gNext">Siguiente ▶</button>
+          <button type="button" class="btn p" id="gRand">🎲 Aleatorio</button>
+        </div>
+      </div>
+    </div>
+    <div class="prob-grid">
+      <div class="card scene-card">
+        <div class="scene-header">
+          <h2 class="scene-title" id="gTitle">Problema 1</h2>
+          <span class="pill-badge" id="gBadge">Seno</span>
+        </div>
+        <p class="prob-statement" id="gStatement"></p>
+        <div class="scene-svg-box" id="gSvgBox"></div>
+      </div>
+      <div class="card">
+        <div class="sohcahtoa-strip">
+          <span class="c-co"><b>SOH:</b> sen θ = CO / H</span> ·
+          <span class="c-ca"><b>CAH:</b> cos θ = CA / H</span> ·
+          <span class="c-tan"><b>TOA:</b> tan θ = CO / CA</span>
+        </div>
+        <div class="steps-head">
+          <b style="font-size:0.95rem;color:var(--ac)">📝 Resolución paso a paso</b>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn p" id="gStepBtn">▶ Siguiente paso (1/4)</button>
+            <button type="button" class="btn sec" id="gResetBtn">↺ Reiniciar</button>
+          </div>
+        </div>
+        <div class="steps-list" id="gStepsList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PESTAÑA 3: PRÁCTICA INTERACTIVA -->
+  <section id="tab-practice" class="tab-panel">
+    <div class="card prob-toolbar">
+      <div class="filter-bar" id="practiceFilters"></div>
+      <div class="nav-row">
+        <select class="styled-select" id="practiceSelect"></select>
+        <div class="nav-btns">
+          <button type="button" class="btn sec" id="pPrev">◀ Anterior</button>
+          <button type="button" class="btn sec" id="pNext">Siguiente ▶</button>
+          <button type="button" class="btn p" id="pRand">🎲 Aleatorio</button>
+        </div>
+      </div>
+    </div>
+    <div class="prob-grid">
+      <div class="card scene-card">
+        <div class="scene-header">
+          <h2 class="scene-title" id="pTitle">Práctica 1</h2>
+          <span class="pill-badge pill-ang" id="pProgressPill">Etapa 1 de 3</span>
+        </div>
+        <p class="prob-statement" id="pStatement"></p>
+        <div class="scene-svg-box" id="pSvgBox"></div>
+        <div style="font-size:0.84rem;color:var(--mut);font-weight:700;text-align:center;">
+          👆 Puedes <b>arrastrar</b> las fichas o <b>tocar una ficha y luego tocar el hueco</b>.
+        </div>
+      </div>
+      <div class="card">
+        <div class="stage-box active-stage" id="pStage1">
+          <div class="stage-title"><span>Etapa 1 · Etiqueta los lados según el ángulo θ</span><span id="pS1Status">Pendiente</span></div>
+          <div class="chips-tray" id="pS1Chips"></div>
+          <div class="slots-row" id="pS1Slots"></div>
+        </div>
+        <div class="stage-box locked-stage" id="pStage2">
+          <div class="stage-title"><span>Etapa 2 · Elige la razón y arma la ecuación</span><span id="pS2Status">Bloqueado</span></div>
+          <div class="ratio-choices" id="pRatioBtns">
+            <button type="button" class="ratio-choice-btn" data-r="sen">sen</button>
+            <button type="button" class="ratio-choice-btn" data-r="cos">cos</button>
+            <button type="button" class="ratio-choice-btn" data-r="tan">tan</button>
+          </div>
+          <div id="pS2BuilderWrap" style="display:none;">
+            <div class="chips-tray" id="pS2Chips"></div>
+            <div class="eq-builder" id="pEqBuilder"></div>
+          </div>
+        </div>
+        <div class="stage-box locked-stage" id="pStage3">
+          <div class="stage-title"><span>Etapa 3 · Elige el despeje correcto y calcula x</span><span id="pS3Status">Bloqueado</span></div>
+          <div class="iso-options" id="pIsoOptions"></div>
+          <div id="pCalcWrap" style="display:none;">
+            <div class="ans-row">
+              <input type="number" step="any" class="ans-input" id="pAnsInput" placeholder="Escribe el valor de x...">
+              <button type="button" class="btn ok" id="pCheckAns">✅ Comprobar</button>
+              <button type="button" class="btn sec" id="pOpenCalc">🧮 Calc</button>
+            </div>
+          </div>
+          <div class="feedback-box" id="pFeedback"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PESTAÑA 4: MODO RETO -->
+  <section id="tab-challenge" class="tab-panel">
+    <div class="stats-strip">
+      <div class="stat-box"><div class="s-lbl">Puntaje</div><div class="s-val" id="cScore">0</div></div>
+      <div class="stat-box"><div class="s-lbl">Racha 🔥</div><div class="s-val" id="cStreak">0</div></div>
+      <div class="stat-box"><div class="s-lbl">Completados</div><div class="s-val" id="cDoneCount">0 / 30</div></div>
+      <div class="stat-box" style="display:flex;align-items:center;justify-content:center;">
+        <button type="button" class="btn sec" id="cResetProgBtn" style="font-size:0.8rem;padding:5px 10px;">🗑️ Reiniciar progreso</button>
+      </div>
+    </div>
+    <div class="inline-confirm" id="cConfirmReset">
+      <span>¿Seguro que deseas borrar tu puntaje y marcas ✅?</span>
+      <div style="display:flex;gap:6px;">
+        <button type="button" class="btn warn" id="cConfirmYes">Sí, borrar</button>
+        <button type="button" class="btn sec" id="cConfirmNo">Cancelar</button>
+      </div>
+    </div>
+    <div class="card prob-toolbar" style="margin-top:8px;">
+      <div class="filter-bar" id="challengeFilters"></div>
+      <div class="nav-row">
+        <select class="styled-select" id="challengeSelect"></select>
+        <div class="nav-btns">
+          <button type="button" class="btn sec" id="cPrev">◀ Anterior</button>
+          <button type="button" class="btn sec" id="cNext">Siguiente ▶</button>
+          <button type="button" class="btn p" id="cRand">🎲 Aleatorio</button>
+        </div>
+      </div>
+    </div>
+    <div class="prob-grid">
+      <div class="card scene-card">
+        <div class="scene-header">
+          <h2 class="scene-title" id="cTitle">Reto 1</h2>
+          <span class="pill-badge" id="cSolvedBadge" style="display:none;background:rgba(5,150,105,.18);color:var(--ok);">✅ Resuelto</span>
+        </div>
+        <p class="prob-statement" id="cStatement"></p>
+        <div class="scene-svg-box" id="cSvgBox"></div>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 8px;font-size:1.05rem;color:var(--ac);">🎯 Calcula el valor de x</h3>
+        <p style="margin:0 0 10px;font-size:0.88rem;color:var(--mut);font-weight:600;">Redondea tu resultado a 2 decimales (tolerancia aceptada: ±0.05).</p>
+        <div class="ans-row">
+          <input type="number" step="any" class="ans-input" id="cAnsInput" placeholder="Tu respuesta de x...">
+          <span id="cUnitLbl" style="font-weight:900;color:var(--mut);">m</span>
+          <button type="button" class="btn ok" id="cCheckBtn">✅ Verificar</button>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+          <button type="button" class="btn sec" id="cHintBtn">💡 Ver pista</button>
+          <button type="button" class="btn sec" id="cSolBtn">👁️ Ver solución</button>
+          <button type="button" class="btn sec" id="cOpenCalc">🧮 Calculadora Trig</button>
+        </div>
+        <div class="feedback-box" id="cFeedback"></div>
+        <div class="feedback-box warn" id="cHintBox"></div>
+        <div id="cSolBox" style="margin-top:10px;display:none;"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- MODAL CALCULADORA -->
+<div class="modal-backdrop" id="calcModal">
+  <div class="calc-modal" role="dialog" aria-label="Calculadora trigonométrica en grados">
+    <div class="calc-head">
+      <h3>🧮 Calculadora Trig (Grados °)</h3>
+      <button type="button" class="btn sec" id="btnCloseCalc" style="min-height:30px;padding:4px 9px;">✖</button>
+    </div>
+    <div class="calc-screen">
+      <div class="calc-expr" id="calcExpr"></div>
+      <div class="calc-res" id="calcRes">0</div>
+    </div>
+    <div class="calc-grid" id="calcKeys">
+      <button type="button" class="c-key trig" data-k="sen(">sen(</button>
+      <button type="button" class="c-key trig" data-k="cos(">cos(</button>
+      <button type="button" class="c-key trig" data-k="tan(">tan(</button>
+      <button type="button" class="c-key clr" data-k="C">C</button>
+      <button type="button" class="c-key" data-k="(">(</button>
+      <button type="button" class="c-key" data-k=")">)</button>
+      <button type="button" class="c-key clr" data-k="DEL">⌫</button>
+      <button type="button" class="c-key op" data-k="/">÷</button>
+      <button type="button" class="c-key" data-k="7">7</button>
+      <button type="button" class="c-key" data-k="8">8</button>
+      <button type="button" class="c-key" data-k="9">9</button>
+      <button type="button" class="c-key op" data-k="*">×</button>
+      <button type="button" class="c-key" data-k="4">4</button>
+      <button type="button" class="c-key" data-k="5">5</button>
+      <button type="button" class="c-key" data-k="6">6</button>
+      <button type="button" class="c-key op" data-k="-">−</button>
+      <button type="button" class="c-key" data-k="1">1</button>
+      <button type="button" class="c-key" data-k="2">2</button>
+      <button type="button" class="c-key" data-k="3">3</button>
+      <button type="button" class="c-key op" data-k="+">+</button>
+      <button type="button" class="c-key" data-k="0">0</button>
+      <button type="button" class="c-key" data-k=".">.</button>
+      <button type="button" class="c-key eq" data-k="=">=</button>
+    </div>
+  </div>
+</div>
+
+<div id="dragGhost"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  let soundOn = true, audioCtx = null;
+  function playTone(freq, dur = 0.09, type = 'sine', vol = 0.07) {
+    if (!soundOn) return;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+      osc.type = type; osc.frequency.value = freq;
+      gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(); osc.stop(audioCtx.currentTime + dur);
+    } catch (e) {}
+  }
+  const sfxOk = () => { playTone(587, 0.08); setTimeout(() => playTone(880, 0.14), 70); };
+  const sfxErr = () => playTone(220, 0.14, 'triangle', 0.08);
+  const sfxClick = () => playTone(460, 0.04, 'sine', 0.04);
+
+  const deg2rad = d => d * Math.PI / 180;
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const fmt = (n, dec = 2) => Number((Math.abs(n) < 1e-9 ? 0 : n).toFixed(dec)).toString();
+  const fmt4 = n => (Math.abs(n) < 1e-9 ? 0 : n).toFixed(4);
+  const fracHTML = (num, den) => `<span class="frac"><span class="num">${num}</span><span class="den">${den}</span></span>`;
+
+  /* ESCALA GLOBAL A- / A+ */
+  let uiScale = 1;
+  function applyUiScale() {
+    document.documentElement.style.setProperty('--ui-scale', uiScale);
+    document.getElementById('uiZoomPct').textContent = Math.round(uiScale * 100) + '%';
+  }
+  document.getElementById('uiZoomIn').addEventListener('click', () => { sfxClick(); uiScale = Math.min(1.5, +(uiScale + 0.1).toFixed(2)); applyUiScale(); });
+  document.getElementById('uiZoomOut').addEventListener('click', () => { sfxClick(); uiScale = Math.max(0.8, +(uiScale - 0.1).toFixed(2)); applyUiScale(); });
+
+  /* BANCO DE 30 PROBLEMAS GUIADOS / PRÁCTICA */
+  const GUIDED_PROBLEMS = [
+    { id: 'G01', title: 'Escalera contra la pared', scene: 'ladder', ratio: 'sen', theta: 60, knownVal: 6, unknownPos: 'num', unit: 'm', angPos: 'bottom', text: 'Una escalera de 6 m se apoya en una pared formando un ángulo de 60° con el suelo. ¿A qué altura x llega la escalera sobre la pared?' },
+    { id: 'G02', title: 'Cometa en el parque', scene: 'kite', ratio: 'sen', theta: 40, knownVal: 45, unknownPos: 'num', unit: 'm', angPos: 'bottom', text: 'Un niño suelta 45 m de hilo tenso de su cometa, con un ángulo de elevación de 40°. ¿A qué altura x vuela la cometa respecto a su mano?' },
+    { id: 'G03', title: 'Rampa de accesibilidad', scene: 'ramp', ratio: 'sen', theta: 15, knownVal: 1.2, unknownPos: 'den', unit: 'm', angPos: 'bottom', text: 'Una rampa debe subir una altura de 1.2 m con una inclinación de 15° respecto al piso. ¿Cuánto debe medir el largo x de la rampa?' },
+    { id: 'G04', title: 'Despegue de avión', scene: 'plane', ratio: 'sen', theta: 22, knownVal: 500, unknownPos: 'num', unit: 'm', angPos: 'bottom', text: 'Un avión despega en línea recta con un ángulo de 22°. Cuando ha recorrido 500 m en el aire, ¿qué altura x ha alcanzado?' },
+    { id: 'G05', title: 'Tirolesa en el bosque', scene: 'zipline', ratio: 'sen', theta: 28, knownVal: 35, unknownPos: 'den', unit: 'm', angPos: 'bottom', text: 'Una tirolesa desciende desde una torre de 35 m de altura formando un ángulo de 28° con la horizontal. ¿Qué longitud x tiene el cable?' },
+    { id: 'G06', title: 'Teleférico a la montaña', scene: 'cablecar', ratio: 'sen', theta: 34, knownVal: 240, unknownPos: 'num', unit: 'm', angPos: 'bottom', text: 'Un teleférico recorre 240 m de cable inclinado a 34° sobre la horizontal. ¿Qué altura vertical x sube en ese trayecto?' },
+    { id: 'G07', title: 'Tobogán del parque', scene: 'slide', ratio: 'sen', theta: 38, knownVal: 2.5, unknownPos: 'den', unit: 'm', angPos: 'bottom', text: 'Un tobogán tiene una escalera vertical de 2.5 m y su resbaladilla forma 38° con el suelo. ¿Cuánto mide la resbaladilla x?' },
+    { id: 'G08', title: 'Puente atirantado', scene: 'bridge', ratio: 'sen', theta: 52, knownVal: 60, unknownPos: 'num', unit: 'm', angPos: 'bottom', text: 'Un tirante metálico de 60 m sostiene un puente formando 52° con la calzada. ¿A qué altura x de la torre está anclado?' },
+    { id: 'G09', title: 'Globo aerostático amarrado', scene: 'balloon', ratio: 'sen', theta: 65, knownVal: 28, unknownPos: 'den', unit: 'm', angPos: 'bottom', text: 'Un globo flota a 28 m de altura sujeto por una cuerda que forma 65° con el suelo. ¿Qué longitud x tiene la cuerda?' },
+    { id: 'G10', title: 'Escalera de bomberos', scene: 'ladder', ratio: 'sen', theta: 70, knownVal: 18, unknownPos: 'num', unit: 'm', angPos: 'bottom', text: 'Una escalera de bomberos extendida a 18 m se inclina 70° respecto al suelo. ¿Qué altura x alcanza sobre el edificio?' },
+    { id: 'G11', title: 'Base de la escalera', scene: 'ladder', ratio: 'cos', theta: 55, knownVal: 5, unknownPos: 'num', unit: 'm', angPos: 'bottom', text: 'Una escalera de 5 m se apoya formando 55° con el piso. ¿A qué distancia horizontal x de la pared queda su base?' },
+    { id: 'G12', title: 'Cable tensor de poste', scene: 'pole', ratio: 'cos', theta: 48, knownVal: 12, unknownPos: 'num', unit: 'm', angPos: 'bottom', text: 'Un cable de 12 m sujeta un poste desde el suelo con un ángulo de 48°. ¿A qué distancia x del poste está anclado en el piso?' },
+    { id: 'G13', title: 'Rampa en cochera', scene: 'ramp', ratio: 'cos', theta: 20, knownVal: 8, unknownPos: 'den', unit: 'm', angPos: 'bottom', text: 'Una rampa cubre una distancia horizontal de 8 m con un ángulo de 20° respecto al suelo. ¿Cuál es la longitud inclinada x de la rampa?' },
+    { id: 'G14', title: 'Avance horizontal de dron', scene: 'drone', ratio: 'cos', theta: 35, knownVal: 80, unknownPos: 'num', unit: 'm', angPos: 'bottom', text: 'Un dron vuela en diagonal 80 m con un ángulo de elevación de 35°. ¿Qué distancia horizontal x recorrió sobre el terreno?' },
+    { id: 'G15', title: 'Anclaje de puente', scene: 'bridge', ratio: 'cos', theta: 42, knownVal: 25, unknownPos: 'den', unit: 'm', angPos: 'bottom', text: 'Un cable de puente se fija a 25 m de la base de la torre formando 42° con la calzada. ¿Cuánto mide el cable x?' },
+    { id: 'G16', title: 'Panel solar inclinado', scene: 'solar', ratio: 'cos', theta: 30, knownVal: 2.2, unknownPos: 'num', unit: 'm', angPos: 'bottom', text: 'Un panel solar mide 2.2 m de largo y está inclinado 30° sobre el techo plano. ¿Qué espacio horizontal x ocupa su sombra vertical?' },
+    { id: 'G17', title: 'Bajada en tirolesa', scene: 'zipline', ratio: 'cos', theta: 25, knownVal: 90, unknownPos: 'den', unit: 'm', angPos: 'bottom', text: 'Una tirolesa cruza un río de 90 m de ancho con un ángulo de inclinación de 25°. ¿Cuánto mide el cable x?' },
+    { id: 'G18', title: 'Sombra de la cometa', scene: 'kite', ratio: 'cos', theta: 50, knownVal: 40, unknownPos: 'num', unit: 'm', angPos: 'bottom', text: 'Una cometa tiene 40 m de hilo tenso a 50° sobre el suelo. ¿A qué distancia horizontal x está el punto justo debajo de la cometa?' },
+    { id: 'G19', title: 'Brazo de grúa', scene: 'crane', ratio: 'cos', theta: 62, knownVal: 14, unknownPos: 'den', unit: 'm', angPos: 'bottom', text: 'El brazo de una grúa se inclina 62° sobre la horizontal y alcanza una distancia horizontal de 14 m. ¿Cuánto mide el brazo x?' },
+    { id: 'G20', title: 'Sendero de montaña', scene: 'mountain', ratio: 'cos', theta: 18, knownVal: 150, unknownPos: 'num', unit: 'm', angPos: 'bottom', text: 'Un sendero recto sube 150 m por una ladera inclinada 18°. ¿Qué avance horizontal x representa en el mapa?' },
+    { id: 'G21', title: 'Altura de un árbol', scene: 'tree', ratio: 'tan', theta: 42, knownVal: 15, unknownPos: 'num', unit: 'm', angPos: 'bottom', text: 'Un árbol proyecta una sombra de 15 m cuando los rayos del sol forman 42° con el suelo. ¿Cuál es la altura x del árbol?' },
+    { id: 'G22', title: 'Altura de un edificio', scene: 'building', ratio: 'tan', theta: 58, knownVal: 20, unknownPos: 'num', unit: 'm', angPos: 'bottom', text: 'Desde un punto a 20 m de la base de un edificio, se observa la azotea con un ángulo de elevación de 58°. ¿Cuál es su altura x?' },
+    { id: 'G23', title: 'Barco frente al faro', scene: 'lighthouse', ratio: 'tan', theta: 24, knownVal: 32, unknownPos: 'den', unit: 'm', angPos: 'bottom', text: 'Desde un barco se ve la punta de un faro de 32 m de altura con un ángulo de elevación de 24°. ¿A qué distancia x está el barco del faro?' },
+    { id: 'G24', title: 'Torre de telecomunicaciones', scene: 'tower', ratio: 'tan', theta: 63, knownVal: 18, unknownPos: 'num', unit: 'm', angPos: 'bottom', text: 'Un técnico a 18 m de una torre mide un ángulo de elevación de 63° hasta la antena. ¿Qué altura x tiene la torre?' },
+    { id: 'G25', title: 'Sombra de un poste', scene: 'pole', ratio: 'tan', theta: 36, knownVal: 9, unknownPos: 'den', unit: 'm', angPos: 'bottom', text: 'Un poste vertical mide 9 m y los rayos del sol llegan con un ángulo de 36° respecto al suelo. ¿Qué longitud x tiene su sombra?' },
+    { id: 'G26', title: 'Vela de un velero', scene: 'sailboat', ratio: 'tan', theta: 54, knownVal: 4.5, unknownPos: 'num', unit: 'm', angPos: 'bottom', text: 'La base horizontal de una vela triangular mide 4.5 m y su esquina inferior forma 54° con la cubierta. ¿Qué altura x tiene el mástil?' },
+    { id: 'G27', title: 'Altura del dron', scene: 'drone', ratio: 'tan', theta: 47, knownVal: 30, unknownPos: 'num', unit: 'm', angPos: 'bottom', text: 'Un dron está volando sobre un punto situado a 30 m de ti. Si lo ves con un ángulo de 47°, ¿a qué altura x se encuentra?' },
+    { id: 'G28', title: 'Distancia al edificio', scene: 'building', ratio: 'tan', theta: 50, knownVal: 42, unknownPos: 'den', unit: 'm', angPos: 'bottom', text: 'Un edificio mide 42 m de alto. ¿A qué distancia x de su base debes pararte para ver la cima con un ángulo de 50°?' },
+    { id: 'G29', title: 'Soporte de panel solar', scene: 'solar', ratio: 'tan', theta: 32, knownVal: 1.8, unknownPos: 'num', unit: 'm', angPos: 'bottom', text: 'La base horizontal de un panel solar mide 1.8 m y se inclina 32° respecto al techo. ¿Qué altura x debe tener el soporte trasero?' },
+    { id: 'G30', title: 'Altura desde el ángulo superior', scene: 'pole', ratio: 'tan', theta: 35, knownVal: 10, unknownPos: 'num', unit: 'm', angPos: 'top', text: 'Un cable sale de la punta de un poste de 10 m formando un ángulo de 35° con el poste vertical. ¿A qué distancia x de la base llega al suelo?' }
+  ];
+
+  /* BANCO DE 30 PROBLEMAS MODO RETO */
+  const CHALLENGE_PROBLEMS = [
+    { id: 'C01', title: 'Escalera en terraza', scene: 'ladder', ratio: 'sen', theta: 64, knownVal: 8, unknownPos: 'num', unit: 'm', angPos: 'bottom', text: 'Una escalera de 8 m se apoya contra un muro formando 64° con el suelo. ¿Qué altura x alcanza sobre el muro?' },
+    { id: 'C02', title: 'Hilo de papalote', scene: 'kite', ratio: 'sen', theta: 46, knownVal: 32, unknownPos: 'den', unit: 'm', angPos: 'bottom', text: 'Un papalote vuela a 32 m de altura con su hilo tenso formando 46° con el suelo. ¿Cuántos metros x de hilo están sueltos?' },
+    { id: 'C03', title: 'Rampa de patineta', scene: 'ramp', ratio: 'sen', theta: 24, knownVal: 5.5, unknownPos: 'num', unit: 'm', angPos: 'bottom', text: 'Una rampa de skate mide 5.5 m de superficie inclinada a 24° sobre el piso. ¿Cuál es su altura máxima x?' },
+    { id: 'C04', title: 'Ascenso de avión', scene: 'plane', ratio: 'sen', theta: 18, knownVal: 300, unknownPos: 'den', unit: 'm', angPos: 'bottom', text: 'Un avión asciende con un ángulo constante de 18°. ¿Qué distancia x recorre en el aire para subir 300 m de altura?' },
+    { id: 'C05', title: 'Tirolesa en cañón', scene: 'zipline', ratio: 'sen', theta: 32, knownVal: 110, unknownPos: 'num', unit: 'm', angPos: 'bottom', text: 'El cable de una tirolesa mide 110 m y baja con un ángulo de 32° respecto a la horizontal. ¿Qué desnivel vertical x tiene?' },
+    { id: 'C06', title: 'Teleférico urbano', scene: 'cablecar', ratio: 'sen', theta: 27, knownVal: 85, unknownPos: 'den', unit: 'm', angPos: 'bottom', text: 'Un teleférico debe subir un cerro de 85 m de altura con un ángulo de elevación de 27°. ¿Qué longitud x de cable necesita?' },
+    { id: 'C07', title: 'Tobogán acuático', scene: 'slide', ratio: 'sen', theta: 41, knownVal: 9, unknownPos: 'num', unit: 'm', angPos: 'bottom', text: 'Un tobogán acuático mide 9 m de resbaladilla inclinada 41° respecto a la alberca. ¿Qué altura x tiene la plataforma?' },
+    { id: 'C08', title: 'Tirante de puente', scene: 'bridge', ratio: 'sen', theta: 56, knownVal: 48, unknownPos: 'den', unit: 'm', angPos: 'bottom', text: 'Un cable se amarra a 48 m de altura en la torre de un puente formando 56° con la carretera. ¿Cuánto mide el cable x?' },
+    { id: 'C09', title: 'Globo cautivo', scene: 'balloon', ratio: 'sen', theta: 72, knownVal: 50, unknownPos: 'num', unit: 'm', angPos: 'bottom', text: 'Un globo aerostático está atado con 50 m de cuerda que forma 72° con el terreno. ¿A qué altura x está flotando?' },
+    { id: 'C10', title: 'Brazo de grúa en obra', scene: 'crane', ratio: 'sen', theta: 49, knownVal: 22, unknownPos: 'num', unit: 'm', angPos: 'bottom', text: 'El brazo de una grúa mide 22 m y se eleva 49° respecto a la horizontal. ¿Qué altura x sube la punta desde su eje?' },
+    { id: 'C11', title: 'Distancia de escalera', scene: 'ladder', ratio: 'cos', theta: 68, knownVal: 7.5, unknownPos: 'num', unit: 'm', angPos: 'bottom', text: 'Una escalera de 7.5 m se inclina 68° respecto al piso. ¿Qué distancia horizontal x separa su pie de la pared?' },
+    { id: 'C12', title: 'Tirante de antena', scene: 'tower', ratio: 'cos', theta: 53, knownVal: 15, unknownPos: 'den', unit: 'm', angPos: 'bottom', text: 'Un cable tensor de una antena se ancla en el suelo a 15 m de la base formando 53° con el piso. ¿Cuál es la longitud x del cable?' },
+    { id: 'C13', title: 'Base de rampa', scene: 'ramp', ratio: 'cos', theta: 16, knownVal: 14, unknownPos: 'num', unit: 'm', angPos: 'bottom', text: 'Una rampa de carga mide 14 m de largo y tiene una inclinación de 16°. ¿Qué distancia horizontal x cubre en el piso?' },
+    { id: 'C14', title: 'Trayectoria del dron', scene: 'drone', ratio: 'cos', theta: 39, knownVal: 42, unknownPos: 'den', unit: 'm', angPos: 'bottom', text: 'Un dron se eleva en línea recta a 39° hasta situarse sobre un punto a 42 m de distancia horizontal. ¿Qué distancia x voló?' },
+    { id: 'C15', title: 'Anclaje de puente colgante', scene: 'bridge', ratio: 'cos', theta: 44, knownVal: 70, unknownPos: 'num', unit: 'm', angPos: 'bottom', text: 'Un cable de 70 m baja desde la torre de un puente formando 44° con la calzada. ¿A qué distancia x de la torre se sujeta?' },
+    { id: 'C16', title: 'Techo con panel solar', scene: 'solar', ratio: 'cos', theta: 28, knownVal: 2.6, unknownPos: 'den', unit: 'm', angPos: 'bottom', text: 'Un panel solar inclinado 28° cubre 2.6 m horizontales del techo. ¿Cuánto mide el largo inclinado x del panel?' },
+    { id: 'C17', title: 'Vuelo horizontal del avión', scene: 'plane', ratio: 'cos', theta: 21, knownVal: 600, unknownPos: 'num', unit: 'm', angPos: 'bottom', text: 'Un avión vuela 600 m en línea ascendente con un ángulo de 21°. ¿Qué distancia horizontal x avanzó sobre el suelo?' },
+    { id: 'C18', title: 'Sombra del tobogán', scene: 'slide', ratio: 'cos', theta: 45, knownVal: 6.4, unknownPos: 'num', unit: 'm', angPos: 'bottom', text: 'Un tobogán mide 6.4 m de largo y forma 45° con el piso. ¿Qué espacio horizontal x ocupa en el patio?' },
+    { id: 'C19', title: 'Cuerda de globo', scene: 'balloon', ratio: 'cos', theta: 60, knownVal: 16, unknownPos: 'den', unit: 'm', angPos: 'bottom', text: 'Un globo flota a 16 m horizontales del punto donde está amarrado, con un ángulo de 60° respecto al suelo. ¿Cuánto mide la cuerda x?' },
+    { id: 'C20', title: 'Subida en montaña', scene: 'mountain', ratio: 'cos', theta: 26, knownVal: 120, unknownPos: 'den', unit: 'm', angPos: 'bottom', text: 'Un camino de montaña inclinado 26° cubre 120 m horizontales en el mapa. ¿Qué distancia real x recorre el caminante?' },
+    { id: 'C21', title: 'Pino gigante', scene: 'tree', ratio: 'tan', theta: 48, knownVal: 18, unknownPos: 'num', unit: 'm', angPos: 'bottom', text: 'Un pino proyecta una sombra de 18 m cuando el sol está a 48° sobre el horizonte. ¿Qué altura x tiene el pino?' },
+    { id: 'C22', title: 'Torre del reloj', scene: 'building', ratio: 'tan', theta: 61, knownVal: 24, unknownPos: 'num', unit: 'm', angPos: 'bottom', text: 'A 24 m de una torre del reloj se mide un ángulo de elevación de 61° hasta su cima. ¿Cuál es la altura x de la torre?' },
+    { id: 'C23', title: 'Distancia al faro', scene: 'lighthouse', ratio: 'tan', theta: 19, knownVal: 28, unknownPos: 'den', unit: 'm', angPos: 'bottom', text: 'Desde un bote se observa la luz de un faro de 28 m de alto con un ángulo de elevación de 19°. ¿A qué distancia x está el bote?' },
+    { id: 'C24', title: 'Antena de radio', scene: 'tower', ratio: 'tan', theta: 57, knownVal: 35, unknownPos: 'den', unit: 'm', angPos: 'bottom', text: 'Una antena mide 35 m de altura y se observa desde un punto con ángulo de elevación de 57°. ¿A qué distancia x de la base estás?' },
+    { id: 'C25', title: 'Sombra del poste de luz', scene: 'pole', ratio: 'tan', theta: 43, knownVal: 11, unknownPos: 'den', unit: 'm', angPos: 'bottom', text: 'Un poste de alumbrado de 11 m proyecta una sombra cuando el sol forma 43° con el suelo. ¿Cuánto mide la sombra x?' },
+    { id: 'C26', title: 'Mástil del velero', scene: 'sailboat', ratio: 'tan', theta: 62, knownVal: 3.8, unknownPos: 'num', unit: 'm', angPos: 'bottom', text: 'La base horizontal de una vela mide 3.8 m y forma 62° con el borde de la vela. ¿Qué altura x tiene el mástil?' },
+    { id: 'C27', title: 'Altura de observación de dron', scene: 'drone', ratio: 'tan', theta: 52, knownVal: 25, unknownPos: 'num', unit: 'm', angPos: 'bottom', text: 'Un dron se encuentra sobre un punto a 25 m de distancia horizontal y lo miras con un ángulo de 52°. ¿A qué altura x vuela?' },
+    { id: 'C28', title: 'Altura de acantilado', scene: 'mountain', ratio: 'tan', theta: 34, knownVal: 65, unknownPos: 'num', unit: 'm', angPos: 'bottom', text: 'Desde un punto a 65 m horizontales de la base de una colina, la cima se ve a 34°. ¿Cuál es la altura x de la colina?' },
+    { id: 'C29', title: 'Base de panel solar', scene: 'solar', ratio: 'tan', theta: 37, knownVal: 1.5, unknownPos: 'den', unit: 'm', angPos: 'bottom', text: 'El soporte vertical trasero de un panel solar mide 1.5 m y el panel se inclina 37°. ¿Cuánto mide la base horizontal x?' },
+    { id: 'C30', title: 'Ángulo desde lo alto del faro', scene: 'lighthouse', ratio: 'tan', theta: 55, knownVal: 26, unknownPos: 'num', unit: 'm', angPos: 'top', text: 'Desde la cima de un faro de 26 m, la visual hacia un barco forma 55° con la pared vertical del faro. ¿A qué distancia x está el barco?' }
+  ];
+
+  function enrichProblem(p) {
+    const rad = deg2rad(p.theta);
+    const trigVal = p.ratio === 'sen' ? Math.sin(rad) : p.ratio === 'cos' ? Math.cos(rad) : Math.tan(rad);
+    const ans = p.unknownPos === 'num' ? p.knownVal * trigVal : p.knownVal / trigVal;
+    let coLabel = null, caLabel = null, hLabel = null;
+    if (p.ratio === 'sen') {
+      coLabel = p.unknownPos === 'num' ? 'x' : `${p.knownVal} ${p.unit}`;
+      hLabel  = p.unknownPos === 'den' ? 'x' : `${p.knownVal} ${p.unit}`;
+    } else if (p.ratio === 'cos') {
+      caLabel = p.unknownPos === 'num' ? 'x' : `${p.knownVal} ${p.unit}`;
+      hLabel  = p.unknownPos === 'den' ? 'x' : `${p.knownVal} ${p.unit}`;
+    } else {
+      coLabel = p.unknownPos === 'num' ? 'x' : `${p.knownVal} ${p.unit}`;
+      caLabel = p.unknownPos === 'den' ? 'x' : `${p.knownVal} ${p.unit}`;
+    }
+    return { ...p, trigVal, ans, coLabel, caLabel, hLabel };
+  }
+
+  const G_LIST = GUIDED_PROBLEMS.map(enrichProblem);
+  const C_LIST = CHALLENGE_PROBLEMS.map(enrichProblem);
+  const RATIO_META = {
+    sen: { name: 'Seno', short: 'sen', numName: 'CO', denName: 'H', color: 'var(--col-co)', pill: 'pill-co' },
+    cos: { name: 'Coseno', short: 'cos', numName: 'CA', denName: 'H', color: 'var(--col-ca)', pill: 'pill-ca' },
+    tan: { name: 'Tangente', short: 'tan', numName: 'CO', denName: 'CA', color: 'var(--col-tan)', pill: 'pill-tan' }
+  };
+
+  /* ILUSTRACIONES SVG TEMÁTICAS COMPLETAS */
+  function renderSceneSVG(prob, opts = {}) {
+    const hideSideTags = !!opts.hideSideTags;
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+
+    const sky1 = isDark ? '#1a2342' : '#dbeafe';
+    const sky2 = isDark ? '#13182d' : '#eff6ff';
+    const ground = isDark ? '#1f3a2e' : '#bbf7d0';
+    const groundLine = isDark ? '#34d399' : '#16a34a';
+    const water = isDark ? '#163554' : '#7dd3fc';
+    const wallCol = isDark ? '#475569' : '#cbd5e1';
+    const wallStroke = isDark ? '#64748b' : '#94a3b8';
+
+    const A = { x: 95,  y: 218 };
+    const B = { x: 335, y: 218 };
+    const C = { x: 335, y: 66  };
+
+    const vertIsCO = prob.angPos !== 'top';
+    const vertColor = vertIsCO ? 'var(--col-co)' : 'var(--col-ca)';
+    const horzColor = vertIsCO ? 'var(--col-ca)' : 'var(--col-co)';
+    const vertTag   = vertIsCO ? 'CO' : 'CA';
+    const horzTag   = vertIsCO ? 'CA' : 'CO';
+    const vertVal   = vertIsCO ? prob.coLabel : prob.caLabel;
+    const horzVal   = vertIsCO ? prob.caLabel : prob.coLabel;
+
+    const isWater = ['lighthouse', 'sailboat'].includes(prob.scene);
+    const backdrop = `
+      <defs>
+        <linearGradient id="sky_${prob.id}" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="${sky1}"/>
+          <stop offset="100%" stop-color="${sky2}"/>
+        </linearGradient>
+      </defs>
+      <rect width="440" height="270" fill="url(#sky_${prob.id})"/>
+      <circle cx="52" cy="42" r="18" fill="#fbbf24" opacity="${isDark ? 0.55 : 0.88}"/>
+      <g opacity="${isDark ? 0.25 : 0.7}" fill="#ffffff">
+        <ellipse cx="160" cy="40" rx="28" ry="11"/><ellipse cx="180" cy="36" rx="20" ry="9"/>
+        <ellipse cx="385" cy="46" rx="24" ry="9"/>
+      </g>
+      <rect x="0" y="218" width="440" height="52" fill="${isWater ? water : ground}"/>
+      <line x1="0" y1="218" x2="440" y2="218" stroke="${isWater ? '#0284c7' : groundLine}" stroke-width="2.5"/>
+    `;
+
+    let props = '';
+    switch (prob.scene) {
+      case 'ladder':
+        props = `
+          <rect x="335" y="42" width="70" height="176" fill="${wallCol}" stroke="${wallStroke}" stroke-width="2"/>
+          <rect x="352" y="68" width="24" height="30" rx="3" fill="${isDark ? '#334155' : '#93c5fd'}"/>
+          <rect x="352" y="116" width="24" height="30" rx="3" fill="${isDark ? '#334155' : '#93c5fd'}"/>
+          <g stroke="#b45309" stroke-width="3.5" opacity="0.55">
+            <line x1="${A.x+30}" y1="${A.y-19}" x2="${A.x+42}" y2="${A.y-10}"/>
+            <line x1="${A.x+75}" y1="${A.y-47}" x2="${A.x+87}" y2="${A.y-38}"/>
+            <line x1="${A.x+120}" y1="${A.y-76}" x2="${A.x+132}" y2="${A.y-67}"/>
+            <line x1="${A.x+165}" y1="${A.y-105}" x2="${A.x+177}" y2="${A.y-96}"/>
+            <line x1="${A.x+210}" y1="${A.y-133}" x2="${A.x+222}" y2="${A.y-124}"/>
+          </g>`;
+        break;
+      case 'tree':
+        props = `
+          <rect x="327" y="138" width="16" height="80" rx="3" fill="#92400e"/>
+          <circle cx="335" cy="95" r="34" fill="#16a34a" opacity="0.85"/>
+          <circle cx="315" cy="115" r="24" fill="#22c55e" opacity="0.85"/>
+          <circle cx="356" cy="116" r="24" fill="#15803d" opacity="0.85"/>
+          <ellipse cx="215" cy="222" rx="120" ry="6" fill="#0f172a" opacity="0.18"/>`;
+        break;
+      case 'building':
+        props = `
+          <rect x="335" y="64" width="68" height="154" rx="3" fill="${wallCol}" stroke="${wallStroke}" stroke-width="2"/>
+          <g fill="${isDark ? '#fbbf24' : '#38bdf8'}" opacity="0.75">
+            <rect x="347" y="80" width="14" height="18" rx="2"/><rect x="373" y="80" width="14" height="18" rx="2"/>
+            <rect x="347" y="110" width="14" height="18" rx="2"/><rect x="373" y="110" width="14" height="18" rx="2"/>
+            <rect x="347" y="140" width="14" height="18" rx="2"/><rect x="373" y="140" width="14" height="18" rx="2"/>
+            <rect x="347" y="170" width="14" height="18" rx="2"/><rect x="373" y="170" width="14" height="18" rx="2"/>
+          </g>
+          <circle cx="${A.x-10}" cy="${A.y-22}" r="6" fill="#f97316"/>
+          <line x1="${A.x-10}" y1="${A.y-16}" x2="${A.x-10}" y2="${A.y}" stroke="#f97316" stroke-width="3"/>`;
+        break;
+      case 'kite':
+        props = `
+          <polygon points="335,44 352,66 335,88 318,66" fill="#ec4899" stroke="#be185d" stroke-width="2"/>
+          <line x1="335" y1="44" x2="335" y2="88" stroke="#fde047" stroke-width="2"/>
+          <line x1="318" y1="66" x2="352" y2="66" stroke="#fde047" stroke-width="2"/>
+          <path d="M335,88 Q348,104 338,118 Q352,130 342,142" fill="none" stroke="#ec4899" stroke-width="2" stroke-dasharray="4 3"/>`;
+        break;
+      case 'lighthouse':
+        props = `
+          <polygon points="323,218 347,218 342,74 328,74" fill="#f8fafc" stroke="#ef4444" stroke-width="2"/>
+          <rect x="326" y="110" width="18" height="22" fill="#ef4444"/>
+          <rect x="324" y="160" width="22" height="24" fill="#ef4444"/>
+          <rect x="325" y="60" width="20" height="15" rx="3" fill="#fbbf24"/>
+          <polygon points="325,60 345,60 335,48" fill="#dc2626"/>
+          <path d="M70,218 L112,218 L104,228 L78,228 Z" fill="#92400e"/>
+          <polygon points="92,218 92,194 108,214" fill="#ffffff" stroke="#cbd5e1"/>`;
+        break;
+      case 'ramp':
+        props = `
+          <rect x="335" y="66" width="85" height="152" fill="${wallCol}" stroke="${wallStroke}" stroke-width="2"/>
+          <polygon points="${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}" fill="${isDark ? '#334155' : '#e2e8f0'}" opacity="0.55"/>`;
+        break;
+      case 'plane':
+        props = `
+          <g transform="translate(335,66) rotate(-25)">
+            <ellipse cx="0" cy="0" rx="26" ry="7" fill="#f8fafc" stroke="#64748b" stroke-width="1.8"/>
+            <polygon points="-4,-3 -18,-18 -6,-18 6,-3" fill="#3b82f6"/>
+            <polygon points="-20,-2 -28,-12 -22,-12 -14,-2" fill="#ef4444"/>
+          </g>`;
+        break;
+      case 'drone':
+        props = `
+          <g transform="translate(335,66)">
+            <rect x="-18" y="-5" width="36" height="10" rx="5" fill="#334155"/>
+            <line x1="-26" y1="-8" x2="-10" y2="-8" stroke="#06b6d4" stroke-width="3"/>
+            <line x1="10" y1="-8" x2="26" y2="-8" stroke="#06b6d4" stroke-width="3"/>
+            <circle cx="0" cy="6" r="4" fill="#ef4444"/>
+          </g>`;
+        break;
+      case 'zipline':
+      case 'cablecar':
+        props = `
+          <rect x="330" y="66" width="12" height="152" fill="#64748b"/>
+          <rect x="320" y="62" width="32" height="10" rx="3" fill="#475569"/>
+          <g transform="translate(215,142)">
+            <rect x="-14" y="4" width="28" height="20" rx="5" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+            <rect x="-8" y="8" width="16" height="8" rx="2" fill="#e0f2fe"/>
+          </g>`;
+        break;
+      case 'slide':
+        props = `
+          <line x1="335" y1="66" x2="335" y2="218" stroke="#64748b" stroke-width="5"/>
+          <line x1="350" y1="66" x2="350" y2="218" stroke="#64748b" stroke-width="4"/>
+          <rect x="330" y="62" width="26" height="8" rx="3" fill="#f59e0b"/>`;
+        break;
+      case 'bridge':
+        props = `
+          <rect x="328" y="48" width="16" height="170" fill="#64748b"/>
+          <rect x="40" y="212" width="360" height="10" fill="#475569"/>
+          <line x1="335" y1="95" x2="180" y2="218" stroke="#94a3b8" stroke-width="1.5" opacity="0.6"/>
+          <line x1="335" y1="125" x2="245" y2="218" stroke="#94a3b8" stroke-width="1.5" opacity="0.6"/>`;
+        break;
+      case 'balloon':
+        props = `
+          <ellipse cx="335" cy="48" rx="22" ry="26" fill="#f43f5e"/>
+          <path d="M335,22 Q346,48 335,74 Q324,48 335,22" fill="#fbbf24"/>
+          <rect x="329" y="78" width="12" height="10" rx="2" fill="#92400e"/>`;
+        break;
+      case 'solar':
+        props = `
+          <rect x="70" y="214" width="290" height="12" fill="#64748b"/>
+          <line x1="${A.x}" y1="${A.y}" x2="${C.x}" y2="${C.y}" stroke="#1d4ed8" stroke-width="10" stroke-linecap="round" opacity="0.4"/>`;
+        break;
+      case 'tower':
+      case 'pole':
+        props = `
+          <polygon points="325,218 345,218 337,66 333,66" fill="#64748b"/>
+          <circle cx="335" cy="60" r="6" fill="#ef4444"/>
+          <path d="M322,52 Q335,40 348,52" fill="none" stroke="#ef4444" stroke-width="2" opacity="0.7"/>`;
+        break;
+      case 'sailboat':
+        props = `
+          <path d="M82,218 L355,218 L332,238 L105,238 Z" fill="#92400e"/>
+          <polygon points="${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}" fill="#ffffff" opacity="0.7"/>`;
+        break;
+      case 'crane':
+        props = `
+          <rect x="75" y="196" width="44" height="22" rx="4" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+          <circle cx="88" cy="218" r="8" fill="#1e293b"/><circle cx="108" cy="218" r="8" fill="#1e293b"/>
+          <line x1="335" y1="66" x2="335" y2="128" stroke="#475569" stroke-width="2" stroke-dasharray="4 3"/>
+          <rect x="323" y="128" width="24" height="16" rx="2" fill="#0ea5e9"/>`;
+        break;
+      default:
+        props = `
+          <polygon points="95,218 335,66 435,218" fill="${isDark ? '#334155' : '#94a3b8'}" opacity="0.5"/>
+          <polygon points="300,88 335,66 365,112 342,102 325,112" fill="#ffffff" opacity="0.8"/>`;
+    }
+
+    const mkPill = (x, y, text, color) => {
+      const w = Math.max(66, text.length * 8.4 + 18);
+      return `<g transform="translate(${x}, ${y})"><rect x="${-w/2}" y="-14" width="${w}" height="28" rx="14" fill="var(--svg-pill-bg)" stroke="${color}" stroke-width="2.4"/><text x="0" y="5" text-anchor="middle" font-size="13.5" font-weight="900" fill="${color}">${text}</text></g>`;
+    };
+
+    const vText = vertVal ? (hideSideTags ? vertVal : `${vertTag} = ${vertVal}`) : (hideSideTags ? '' : vertTag);
+    const hText = horzVal ? (hideSideTags ? horzVal : `${horzTag} = ${horzVal}`) : (hideSideTags ? '' : horzTag);
+    const dText = prob.hLabel ? (hideSideTags ? prob.hLabel : `H = ${prob.hLabel}`) : (hideSideTags ? '' : 'H');
+
+    let angleArc = '';
+    if (prob.angPos === 'top') {
+      angleArc = `<path d="M ${C.x} ${C.y + 34} A 34 34 0 0 1 ${C.x - 28} ${C.y + 18}" fill="var(--bg-ang)" stroke="var(--col-ang)" stroke-width="2.5"/>${mkPill(C.x - 42, C.y + 42, `θ = ${prob.theta}°`, 'var(--col-ang)')}`;
+    } else {
+      angleArc = `<path d="M ${A.x + 38} ${A.y} A 38 38 0 0 0 ${A.x + 31} ${A.y - 20}" fill="var(--bg-ang)" stroke="var(--col-ang)" stroke-width="2.5"/>${mkPill(A.x + 68, A.y - 18, `θ = ${prob.theta}°`, 'var(--col-ang)')}`;
+    }
+
+    const triOverlay = `
+      <polygon points="${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}" fill="rgba(109,74,255,0.08)"/>
+      <polyline points="${B.x-16},${B.y} ${B.x-16},${B.y-16} ${B.x},${B.y-16}" fill="none" stroke="var(--tx)" stroke-width="2" opacity="0.7"/>
+      <line x1="${B.x}" y1="${B.y}" x2="${C.x}" y2="${C.y}" stroke="${vertColor}" stroke-width="4.5" stroke-linecap="round"/>
+      <line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="${horzColor}" stroke-width="4.5" stroke-linecap="round"/>
+      <line x1="${A.x}" y1="${A.y}" x2="${C.x}" y2="${C.y}" stroke="var(--col-h)" stroke-width="4.5" stroke-linecap="round"/>
+      ${angleArc}
+      ${vText ? mkPill(B.x + 48, (B.y + C.y) / 2, vText, vertColor) : ''}
+      ${hText ? mkPill((A.x + B.x) / 2, B.y + 24, hText, horzColor) : ''}
+      ${dText ? mkPill((A.x + C.x) / 2 - 22, (A.y + C.y) / 2 - 14, dText, 'var(--col-h)') : ''}
+    `;
+
+    return `<svg viewBox="0 0 440 270" role="img" aria-label="${prob.title}">${backdrop}${props}${triOverlay}</svg>`;
+  }
+
+  /* PESTAÑA 1: CIRCUNFERENCIA UNITARIA */
+  const UC_W = 660, UC_H = 540;
+  const CLIP = { x: 18, y: 16, w: 624, h: 508 };
+  const ZOOM_MIN = 0.12, ZOOM_MAX = 3.5;
+  const UC_BASE = { '90': { cx: 88, cy: 458, r: 340 }, '360': { cx: 266, cy: 270, r: 185 } };
+
+  const ucState = {
+    mode: '90', deg: 30, showTri: true, showTan: true, showLbl: true, showGrid: true, autoTan: false,
+    cam: { '90': { zoom: 1, panX: 0, panY: 0 }, '360': { zoom: 1, panX: 0, panY: 0 } }
+  };
+
+  const ucSvg = document.getElementById('unitCircleSvg');
+  const ucSlider = document.getElementById('ucSlider');
+  const ucQuickAngles = document.getElementById('ucQuickAngles');
+  const ucZoomPct = document.getElementById('ucZoomPct');
+  const ucAutoTanBtn = document.getElementById('ucAutoTan');
+  const getCam = () => ucState.cam[ucState.mode];
+
+  function getUCTransform() {
+    const b = UC_BASE[ucState.mode], c = getCam();
+    const pxPerUnit = b.r * c.zoom, ox = b.cx + c.panX, oy = b.cy + c.panY;
+    return { ox, oy, pxPerUnit, toX: mx => ox + mx * pxPerUnit, toY: my => oy - my * pxPerUnit, toMathX: sx => (sx - ox) / pxPerUnit, toMathY: sy => (oy - sy) / pxPerUnit };
+  }
+  function resetUCCamera() { ucState.cam[ucState.mode] = { zoom: 1, panX: 0, panY: 0 }; }
+  function disableAutoTanOnManual() { if (ucState.autoTan) { ucState.autoTan = false; ucAutoTanBtn.classList.remove('active'); } }
+  function applyAutoZoomTan() {
+    if (!ucState.autoTan || !ucState.showTan) return;
+    const rad = deg2rad(ucState.deg);
+    const cosV = Math.abs(Math.cos(rad)) < 1e-10 ? 0 : Math.cos(rad);
+    const sinV = Math.abs(Math.sin(rad)) < 1e-10 ? 0 : Math.sin(rad);
+    if (Math.abs(cosV) < 1e-9) return;
+    const tanV = sinV / cosV, b = UC_BASE[ucState.mode], c = getCam();
+    const cappedTan = clamp(tanV, -12, 12), absTan = Math.abs(cappedTan);
+    if (ucState.mode === '90') {
+      if (absTan <= 1.15) { c.zoom = 1; c.panX = 0; c.panY = 0; }
+      else { c.zoom = clamp(((CLIP.h - 46) / (absTan + 0.55)) / b.r, ZOOM_MIN, 1); c.panX = 0; c.panY = (CLIP.y + CLIP.h - 46) - b.cy; }
+    } else {
+      if (absTan <= 1.25) { c.zoom = 1; c.panX = 0; c.panY = 0; }
+      else {
+        const minY = Math.min(-1.15, cappedTan - 0.35), maxY = Math.max(1.15, cappedTan + 0.35);
+        c.zoom = clamp(((CLIP.h - 36) / (maxY - minY)) / b.r, ZOOM_MIN, 1);
+        c.panX = 0; c.panY = ((CLIP.y + CLIP.h / 2) + ((minY + maxY) / 2) * (b.r * c.zoom)) - b.cy;
+      }
+    }
+  }
+  function zoomAroundPoint(factor, sx, sy) {
+    disableAutoTanOnManual();
+    const t = getUCTransform(), mx = t.toMathX(sx), my = t.toMathY(sy), b = UC_BASE[ucState.mode], c = getCam();
+    const newZoom = clamp(c.zoom * factor, ZOOM_MIN, ZOOM_MAX), newPx = b.r * newZoom;
+    c.zoom = newZoom; c.panX = (sx - mx * newPx) - b.cx; c.panY = (sy + my * newPx) - b.cy;
+    renderUnitCircle();
+  }
+  function pickNiceStep(pxPerUnit) { for (const s of [0.1, 0.25, 0.5, 1, 2, 5, 10]) if (s * pxPerUnit >= 52) return s; return 10; }
+  function fmtTick(v, step) { return Math.abs(v) < 1e-9 ? '0' : step >= 1 ? String(Math.round(v)) : step === 0.5 ? v.toFixed(1) : v.toFixed(2); }
+  function renderUCQuickButtons() {
+    const list = ucState.mode === '90' ? [0, 30, 40, 45, 60, 75, 80, 90] : [0, 30, 40, 45, 60, 90, 120, 135, 150, 180, 210, 225, 240, 270, 300, 315, 330, 360];
+    ucQuickAngles.innerHTML = list.map(a => `<button type="button" class="ang-chip ${ucState.deg === a ? 'active' : ''}" data-a="${a}">${a}°</button>`).join('');
+  }
+
+  function renderUnitCircle() {
+    applyAutoZoomTan();
+    const t = getUCTransform(), cam = getCam(), deg = ucState.deg, rad = deg2rad(deg);
+    const cosV = Math.abs(Math.cos(rad)) < 1e-10 ? 0 : Math.cos(rad);
+    const sinV = Math.abs(Math.sin(rad)) < 1e-10 ? 0 : Math.sin(rad);
+    const tanUndef = Math.abs(cosV) < 1e-9, tanV = tanUndef ? null : sinV / cosV;
+    const ox = t.ox, oy = t.oy, rPx = t.pxPerUnit, px = t.toX(cosV), py = t.toY(sinV), tx = t.toX(1);
+    const clipL = CLIP.x, clipR = CLIP.x + CLIP.w, clipT = CLIP.y, clipB = CLIP.y + CLIP.h;
+
+    const placedPills = [];
+    const drawPill = (x, y, text, color) => {
+      const pw = Math.max(76, text.length * 9.2 + 22), ph = 32;
+      let cx = clamp(x, clipL + pw / 2 + 4, clipR - pw / 2 - 4);
+      let cy = clamp(y, clipT + ph / 2 + 4, clipB - ph / 2 - 4);
+      for (let i = 0; i < 6; i++) {
+        const hit = placedPills.find(b => Math.abs(cx - b.x) < (pw + b.w) / 2 + 4 && Math.abs(cy - b.y) < (ph + b.h) / 2 + 3);
+        if (!hit) break;
+        cy = clamp(hit.y + (cy >= hit.y ? 1 : -1) * (ph + 6), clipT + ph / 2 + 4, clipB - ph / 2 - 4);
+      }
+      placedPills.push({ x: cx, y: cy, w: pw, h: ph });
+      return `<g transform="translate(${cx}, ${cy})"><rect x="${-pw/2}" y="${-ph/2}" width="${pw}" height="${ph}" rx="16" fill="var(--svg-pill-bg)" stroke="${color}" stroke-width="2.6"/><text x="0" y="6" text-anchor="middle" font-size="15.5" font-weight="900" fill="${color}">${text}</text></g>`;
+    };
+
+    let out = `<defs><clipPath id="ucPlotClip"><rect x="${clipL}" y="${clipT}" width="${CLIP.w}" height="${CLIP.h}" rx="8"/></clipPath></defs>`;
+    const minMX = t.toMathX(clipL), maxMX = t.toMathX(clipR), minMY = t.toMathY(clipB), maxMY = t.toMathY(clipT), step = pickNiceStep(rPx);
+    const xAxisLabelY = clamp(oy + 22, clipT + 22, clipB - 8), yAxisLabelX = clamp(ox - 10, clipL + 46, clipR - 10);
+
+    out += `<g clip-path="url(#ucPlotClip)">`;
+    for (let x = Math.ceil(minMX / step) * step; x <= maxMX + 1e-6; x += step) {
+      if (Math.abs(x) < 1e-6) continue;
+      const sx = t.toX(x);
+      if (ucState.showGrid) out += `<line x1="${sx}" y1="${clipT}" x2="${sx}" y2="${clipB}" stroke="var(--svg-grid)" stroke-width="1.2" stroke-dasharray="4 4"/>`;
+      out += `<line x1="${sx}" y1="${oy - 5}" x2="${sx}" y2="${oy + 5}" stroke="var(--svg-axis)" stroke-width="1.8"/><text x="${sx}" y="${xAxisLabelY}" text-anchor="middle" font-size="15" font-weight="900" fill="var(--mut)">${fmtTick(x, step)}</text>`;
+    }
+    for (let y = Math.ceil(minMY / step) * step; y <= maxMY + 1e-6; y += step) {
+      if (Math.abs(y) < 1e-6) continue;
+      const sy = t.toY(y);
+      if (ucState.showGrid) out += `<line x1="${clipL}" y1="${sy}" x2="${clipR}" y2="${sy}" stroke="var(--svg-grid)" stroke-width="1.2" stroke-dasharray="4 4"/>`;
+      out += `<line x1="${ox - 5}" y1="${sy}" x2="${ox + 5}" y2="${sy}" stroke="var(--svg-axis)" stroke-width="1.8"/><text x="${yAxisLabelX}" y="${sy + 5}" text-anchor="end" font-size="15" font-weight="900" fill="var(--mut)">${fmtTick(y, step)}</text>`;
+    }
+    out += `<line x1="${clipL}" y1="${oy}" x2="${clipR}" y2="${oy}" stroke="var(--svg-axis)" stroke-width="2.2"/><line x1="${ox}" y1="${clipT}" x2="${ox}" y2="${clipB}" stroke="var(--svg-axis)" stroke-width="2.2"/>`;
+    out += `<text x="${clipR - 6}" y="${clamp(oy - 10, clipT + 20, clipB - 12)}" text-anchor="end" font-size="15.5" font-weight="900" fill="var(--mut)">X (cos)</text><text x="${clamp(ox + 12, clipL + 8, clipR - 74)}" y="${clipT + 20}" font-size="15.5" font-weight="900" fill="var(--mut)">Y (sen)</text>`;
+
+    if (ucState.mode === '90') out += `<path d="M ${ox + rPx} ${oy} A ${rPx} ${rPx} 0 0 0 ${ox} ${oy - rPx}" fill="none" stroke="var(--ac)" stroke-width="3.2" opacity="0.52"/>`;
+    else out += `<circle cx="${ox}" cy="${oy}" r="${rPx}" fill="none" stroke="var(--ac)" stroke-width="3" opacity="0.52"/>`;
+
+    if (ucState.showTri) {
+      out += `<polygon points="${ox},${oy} ${px},${oy} ${px},${py}" fill="rgba(124,58,237,0.12)"/>`;
+      if (Math.abs(px - ox) > 14 && Math.abs(py - oy) > 14) {
+        const sq = Math.min(12, Math.abs(px - ox) * 0.35, Math.abs(py - oy) * 0.35);
+        out += `<polyline points="${px + (cosV >= 0 ? -sq : sq)},${oy} ${px + (cosV >= 0 ? -sq : sq)},${oy + (sinV >= 0 ? -sq : sq)} ${px},${oy + (sinV >= 0 ? -sq : sq)}" fill="none" stroke="var(--tx)" stroke-width="1.8" opacity="0.65"/>`;
+      }
+    }
+
+    let tanOutDir = 0, tyReal = oy;
+    if (ucState.showTan) {
+      out += `<line x1="${tx}" y1="${clipT}" x2="${tx}" y2="${clipB}" stroke="var(--col-tan)" stroke-width="1.6" stroke-dasharray="5 5" opacity="0.48"/>`;
+      if (!tanUndef) {
+        tyReal = t.toY(tanV);
+        if (tyReal < clipT + 6) tanOutDir = -1; else if (tyReal > clipB - 6) tanOutDir = 1;
+        out += `<line x1="${cosV < 0 ? px : ox}" y1="${cosV < 0 ? py : oy}" x2="${tx}" y2="${tyReal}" stroke="var(--col-tan)" stroke-width="2.2" stroke-dasharray="5 4" opacity="0.8"/>`;
+        out += `<line x1="${tx}" y1="${oy}" x2="${tx}" y2="${tyReal}" stroke="var(--col-tan)" stroke-width="6" stroke-linecap="round"/>`;
+        if (tanOutDir === 0) out += `<circle cx="${tx}" cy="${tyReal}" r="6" fill="var(--col-tan)" stroke="#fff" stroke-width="2"/>`;
+      }
+    }
+
+    if (deg > 0 && rPx >= 24) {
+      const ar = clamp(rPx * 0.18, 16, 48), ax = ox + Math.cos(rad) * ar, ay = oy - Math.sin(rad) * ar;
+      out += `<path d="M ${ox + ar} ${oy} A ${ar} ${ar} 0 ${deg > 180 ? 1 : 0} 0 ${ax} ${ay}" fill="none" stroke="var(--col-ang)" stroke-width="3.5"/>`;
+      const midR = deg2rad(Math.min(deg, 340) / 2);
+      out += `<text x="${ox + Math.cos(midR) * (ar + 22)}" y="${oy - Math.sin(midR) * (ar + 22) + 5}" text-anchor="middle" font-size="16.5" font-weight="900" fill="var(--col-ang)">${deg}°</text>`;
+    }
+
+    out += `<line x1="${ox}" y1="${oy}" x2="${px}" y2="${oy}" stroke="var(--col-ca)" stroke-width="5.8" stroke-linecap="round"/>`;
+    out += `<line x1="${px}" y1="${oy}" x2="${px}" y2="${py}" stroke="var(--col-co)" stroke-width="5.8" stroke-linecap="round"/>`;
+    out += `<line x1="${ox}" y1="${oy}" x2="${px}" y2="${py}" stroke="var(--col-h)" stroke-width="4.6" stroke-linecap="round"/>`;
+    out += `</g>`;
+
+    if (ucState.showLbl) {
+      if (ucState.showTan && !tanUndef && Math.abs(tanV) >= 0.08 && tx >= clipL - 20 && tx <= clipR + 20) {
+        const tanLblY = tanOutDir === -1 ? clipT + 26 : tanOutDir === 1 ? clipB - 26 : (clamp(oy, clipT + 22, clipB - 22) + clamp(tyReal, clipT + 22, clipB - 22)) / 2;
+        out += drawPill(tx + 96 <= clipR - 20 ? tx + 96 : tx - 96, tanLblY, `tan = ${tanV.toFixed(3)}`, 'var(--col-tan)');
+      }
+      if (Math.abs(cosV) >= 0.08) out += drawPill((ox + px) / 2, sinV >= 0 ? oy + 44 : oy - 38, `cos = ${cosV.toFixed(4)}`, 'var(--col-ca)');
+      if (Math.abs(sinV) >= 0.08) out += drawPill(cosV >= 0 ? (tx - px < 130 ? px - 86 : px + 86) : px - 86, (oy + py) / 2, `sen = ${sinV.toFixed(4)}`, 'var(--col-co)');
+      if (deg % 90 !== 0 && rPx >= 55) out += drawPill((ox + px) / 2 + (cosV >= 0 ? -Math.abs(sinV) : Math.abs(sinV)) * 34, (oy + py) / 2 + (sinV >= 0 ? -Math.abs(cosV) : Math.abs(cosV)) * 34, 'r = 1', 'var(--col-h)');
+    }
+
+    if (px >= clipL - 25 && px <= clipR + 25 && py >= clipT - 25 && py <= clipB + 25) {
+      out += `<g class="uc-handle-zone" id="ucHandle"><circle cx="${px}" cy="${py}" r="28" fill="transparent"/><circle cx="${px}" cy="${py}" r="11.5" fill="var(--col-ang)" stroke="#fff" stroke-width="3.2"/><text x="${px}" y="${py - 18}" text-anchor="middle" font-size="16" font-weight="900" fill="var(--tx)">P</text></g>`;
+    }
+
+    ucSvg.innerHTML = out;
+    ucZoomPct.textContent = `${Math.round(cam.zoom * 100)}%`;
+    document.getElementById('ucSliderVal').textContent = `${deg}°`;
+    ucSlider.value = deg;
+    document.getElementById('fsUcSlider').value = deg;
+    document.getElementById('fsUcDeg').textContent = `${deg}°`;
+    document.getElementById('fsValSin').textContent = `sen = ${sinV.toFixed(4)}`;
+    document.getElementById('fsValCos').textContent = `cos = ${cosV.toFixed(4)}`;
+    document.getElementById('fsValTan').textContent = `tan = ${tanUndef ? 'Indef.' : tanV.toFixed(4)}`;
+    renderUCQuickButtons();
+  }
+
+  function clientToSvg(cx, cy) { const r = ucSvg.getBoundingClientRect(); return { x: ((cx - r.left) / r.width) * UC_W, y: ((cy - r.top) / r.height) * UC_H }; }
+  function updateAngleFromSvgPt(sx, sy) {
+    const t = getUCTransform(); let ang = Math.atan2(t.oy - sy, sx - t.ox) * 180 / Math.PI; if (ang < 0) ang += 360;
+    let deg = Math.round(ang); if (ucState.mode === '90') { if (deg > 270) deg = 0; else if (deg > 90) deg = 90; } else if (deg === 360) deg = 0;
+    if (deg !== ucState.deg) { ucState.deg = deg; renderUnitCircle(); }
+  }
+
+  const activePointers = new Map(); let dragMode = null, panStart = null, pinchStart = null;
+  ucSvg.addEventListener('pointerdown', e => {
+    e.preventDefault(); ucSvg.setPointerCapture(e.pointerId); const pt = clientToSvg(e.clientX, e.clientY); activePointers.set(e.pointerId, pt);
+    if (activePointers.size === 1) {
+      if (e.target.closest('#ucHandle')) { dragMode = 'point'; updateAngleFromSvgPt(pt.x, pt.y); }
+      else { dragMode = 'pan'; ucSvg.classList.add('panning'); panStart = { sx: pt.x, sy: pt.y, panX: getCam().panX, panY: getCam().panY }; }
+    } else if (activePointers.size === 2) {
+      dragMode = 'pinch'; disableAutoTanOnManual(); const [p1, p2] = Array.from(activePointers.values());
+      const t = getUCTransform(); pinchStart = { dist: Math.hypot(p2.x - p1.x, p2.y - p1.y) || 1, zoom: getCam().zoom, mathMidX: t.toMathX((p1.x + p2.x) / 2), mathMidY: t.toMathY((p1.y + p2.y) / 2) };
+    }
+  });
+  ucSvg.addEventListener('pointermove', e => {
+    if (!activePointers.has(e.pointerId)) return; e.preventDefault(); const pt = clientToSvg(e.clientX, e.clientY); activePointers.set(e.pointerId, pt);
+    if (dragMode === 'point' && activePointers.size === 1) updateAngleFromSvgPt(pt.x, pt.y);
+    else if (dragMode === 'pan' && activePointers.size === 1 && panStart) { const dx = pt.x - panStart.sx, dy = pt.y - panStart.sy; if (Math.hypot(dx, dy) > 2) disableAutoTanOnManual(); getCam().panX = panStart.panX + dx; getCam().panY = panStart.panY + dy; renderUnitCircle(); }
+    else if (dragMode === 'pinch' && activePointers.size >= 2 && pinchStart) {
+      const [p1, p2] = Array.from(activePointers.values()), dist = Math.hypot(p2.x - p1.x, p2.y - p1.y) || 1, b = UC_BASE[ucState.mode], c = getCam();
+      c.zoom = clamp(pinchStart.zoom * (dist / pinchStart.dist), ZOOM_MIN, ZOOM_MAX);
+      c.panX = ((p1.x + p2.x) / 2 - pinchStart.mathMidX * b.r * c.zoom) - b.cx; c.panY = ((p1.y + p2.y) / 2 + pinchStart.mathMidY * b.r * c.zoom) - b.cy; renderUnitCircle();
+    }
+  });
+  const endPtr = e => { activePointers.delete(e.pointerId); if (!activePointers.size) { dragMode = null; panStart = null; pinchStart = null; ucSvg.classList.remove('panning'); } };
+  ucSvg.addEventListener('pointerup', endPtr); ucSvg.addEventListener('pointercancel', endPtr);
+  ucSvg.addEventListener('wheel', e => { e.preventDefault(); const pt = clientToSvg(e.clientX, e.clientY); zoomAroundPoint(e.deltaY < 0 ? 1.14 : 1 / 1.14, pt.x, pt.y); }, { passive: false });
+
+  document.getElementById('ucZoomIn').addEventListener('click', () => { sfxClick(); zoomAroundPoint(1.28, UC_W / 2, UC_H / 2); });
+  document.getElementById('ucZoomOut').addEventListener('click', () => { sfxClick(); zoomAroundPoint(1 / 1.28, UC_W / 2, UC_H / 2); });
+  document.getElementById('ucZoomReset').addEventListener('click', () => { sfxClick(); disableAutoTanOnManual(); resetUCCamera(); renderUnitCircle(); });
+  ucAutoTanBtn.addEventListener('click', () => { sfxClick(); ucState.autoTan = !ucState.autoTan; ucAutoTanBtn.classList.toggle('active', ucState.autoTan); if (!ucState.autoTan) resetUCCamera(); renderUnitCircle(); });
+  document.getElementById('ucFsBtn').addEventListener('click', () => { sfxClick(); document.getElementById('ucSvgWrap').classList.add('fs-uc'); });
+  document.getElementById('ucFsClose').addEventListener('click', () => { sfxClick(); document.getElementById('ucSvgWrap').classList.remove('fs-uc'); });
+
+  ucSlider.addEventListener('input', () => { ucState.deg = Number(ucSlider.value); renderUnitCircle(); });
+  document.getElementById('fsUcSlider').addEventListener('input', e => { ucState.deg = Number(e.target.value); renderUnitCircle(); });
+  ucQuickAngles.addEventListener('click', e => { const b = e.target.closest('.ang-chip'); if (b) { sfxClick(); ucState.deg = Number(b.dataset.a); renderUnitCircle(); } });
+  document.getElementById('ucMode90').addEventListener('click', () => { sfxClick(); ucState.mode = '90'; ucSlider.max = 90; document.getElementById('fsUcSlider').max = 90; if (ucState.deg > 90) ucState.deg = 30; document.getElementById('ucMode90').classList.add('active'); document.getElementById('ucMode360').classList.remove('active'); resetUCCamera(); renderUnitCircle(); });
+  document.getElementById('ucMode360').addEventListener('click', () => { sfxClick(); ucState.mode = '360'; ucSlider.max = 360; document.getElementById('fsUcSlider').max = 360; document.getElementById('ucMode360').classList.add('active'); document.getElementById('ucMode90').classList.remove('active'); resetUCCamera(); renderUnitCircle(); });
+  ['chkTri', 'chkTan', 'chkLbl', 'chkGrid'].forEach(id => document.getElementById(id).addEventListener('change', e => {
+    sfxClick();
+    if (id === 'chkTri') ucState.showTri = e.target.checked;
+    if (id === 'chkTan') ucState.showTan = e.target.checked;
+    if (id === 'chkLbl') ucState.showLbl = e.target.checked;
+    if (id === 'chkGrid') ucState.showGrid = e.target.checked;
+    renderUnitCircle();
+  }));
+
+  /* FILTROS Y PESTAÑAS 2, 3 Y 4 */
+  const getFiltered = (list, f) => f === 'all' ? list : list.filter(p => p.ratio === f);
+  function buildFilterBar(cid, list, af, onSel) {
+    const items = [
+      { key: 'all', lbl: `Todos (${list.length})`, cls: '' },
+      { key: 'sen', lbl: `Seno (${list.filter(p => p.ratio === 'sen').length})`, cls: 'f-sen' },
+      { key: 'cos', lbl: `Coseno (${list.filter(p => p.ratio === 'cos').length})`, cls: 'f-cos' },
+      { key: 'tan', lbl: `Tangente (${list.filter(p => p.ratio === 'tan').length})`, cls: 'f-tan' }
+    ];
+    const el = document.getElementById(cid);
+    el.innerHTML = items.map(it => `<button type="button" class="filter-btn ${it.cls} ${af === it.key ? 'active' : ''}" data-f="${it.key}">${it.lbl}</button>`).join('');
+    el.querySelectorAll('.filter-btn').forEach(b => b.onclick = () => { sfxClick(); onSel(b.dataset.f); });
+  }
+
+  function buildSolutionStepsHTML(prob, maxStep) {
+    const rm = RATIO_META[prob.ratio];
+    const numTxt = prob.unknownPos === 'num' ? '<span style="color:var(--ac)">x</span>' : `${prob.knownVal}`;
+    const denTxt = prob.unknownPos === 'den' ? '<span style="color:var(--ac)">x</span>' : `${prob.knownVal}`;
+    const knownRole = prob.unknownPos === 'num' ? rm.denName : rm.numName;
+    const unkRole = prob.unknownPos === 'num' ? rm.numName : rm.denName;
+    const steps = [
+      `<div class="step-item"><div class="step-tag">Paso 1 · Identificar los datos</div><div class="step-line"><span class="pill-badge pill-ang">θ = ${prob.theta}°</span> <span class="pill-badge">${knownRole} = ${prob.knownVal} ${prob.unit}</span> <span class="pill-badge">${unkRole} = x</span></div></div>`,
+      `<div class="step-item"><div class="step-tag">Paso 2 · Elegir la razón</div><div class="step-line"><span style="color:${rm.color}">${rm.short}(θ)</span> = ${fracHTML(rm.numName, rm.denName)}</div></div>`,
+      `<div class="step-item"><div class="step-tag">Paso 3 · Sustituir</div><div class="step-line"><span style="color:${rm.color}">${rm.short}(${prob.theta}°)</span> = ${fracHTML(numTxt, denTxt)}</div></div>`,
+      `<div class="step-item final"><div class="step-tag" style="color:var(--ok)">Paso 4 · Despejar y calcular</div><div class="step-line">${prob.unknownPos === 'num' ? `x = ${prob.knownVal} × ${rm.short}(${prob.theta}°)` : `x = ${fracHTML(prob.knownVal, `${rm.short}(${prob.theta}°)`)}`}</div><div class="step-line" style="font-size:1.2rem;color:var(--ok);">x ≈ ${fmt(prob.ans, 2)} ${prob.unit}</div></div>`
+    ];
+    return steps.slice(0, maxStep).join('');
+  }
+
+  /* PESTAÑA 2: EXPERIENCIA GUIADA */
+  const gState = { filter: 'all', idx: 0, step: 0 };
+  function renderGuided() {
+    const fl = getFiltered(G_LIST, gState.filter); if (gState.idx >= fl.length) gState.idx = 0; const prob = fl[gState.idx]; const rm = RATIO_META[prob.ratio];
+    buildFilterBar('guidedFilters', G_LIST, gState.filter, f => { gState.filter = f; gState.idx = 0; gState.step = 0; renderGuided(); });
+    document.getElementById('guidedSelect').innerHTML = fl.map((p, i) => `<option value="${i}" ${i === gState.idx ? 'selected' : ''}>${p.id} · ${p.title} (${RATIO_META[p.ratio].name})</option>`).join('');
+    document.getElementById('gTitle').textContent = `${prob.id} · ${prob.title}`;
+    const b = document.getElementById('gBadge'); b.className = `pill-badge ${rm.pill}`; b.textContent = rm.name;
+    document.getElementById('gStatement').textContent = prob.text;
+    document.getElementById('gSvgBox').innerHTML = renderSceneSVG(prob);
+    const sb = document.getElementById('gStepBtn');
+    sb.disabled = gState.step >= 4;
+    sb.textContent = gState.step < 4 ? `▶ Siguiente paso (${gState.step + 1}/4)` : '✅ Problema completo';
+    document.getElementById('gStepsList').innerHTML = gState.step === 0 ? `<div class="step-item" style="text-align:center;color:var(--mut);font-weight:700;">Pulsa <b>▶ Siguiente paso</b> para ver la solución.</div>` : buildSolutionStepsHTML(prob, gState.step);
+  }
+  document.getElementById('guidedSelect').addEventListener('change', e => { gState.idx = Number(e.target.value); gState.step = 0; renderGuided(); });
+  document.getElementById('gPrev').addEventListener('click', () => { sfxClick(); const fl = getFiltered(G_LIST, gState.filter); gState.idx = (gState.idx - 1 + fl.length) % fl.length; gState.step = 0; renderGuided(); });
+  document.getElementById('gNext').addEventListener('click', () => { sfxClick(); const fl = getFiltered(G_LIST, gState.filter); gState.idx = (gState.idx + 1) % fl.length; gState.step = 0; renderGuided(); });
+  document.getElementById('gRand').addEventListener('click', () => { sfxClick(); const fl = getFiltered(G_LIST, gState.filter); gState.idx = Math.floor(Math.random() * fl.length); gState.step = 0; renderGuided(); });
+  document.getElementById('gStepBtn').addEventListener('click', () => { if (gState.step < 4) { gState.step++; gState.step === 4 ? sfxOk() : sfxClick(); renderGuided(); } });
+  document.getElementById('gResetBtn').addEventListener('click', () => { sfxClick(); gState.step = 0; renderGuided(); });
+
+  /* PESTAÑA 3: PRÁCTICA INTERACTIVA */
+  const pState = { filter: 'all', idx: 0, stage: 1, selectedChip: null, s1Filled: { vert: false, horz: false, hyp: false }, s2RatioOk: false, s2Filled: { ang: false, num: false, den: false }, s3IsoOk: false, s3Done: false };
+  function resetPracticeProblem() { pState.stage = 1; pState.selectedChip = null; pState.s1Filled = { vert: false, horz: false, hyp: false }; pState.s2RatioOk = false; pState.s2Filled = { ang: false, num: false, den: false }; pState.s3IsoOk = false; pState.s3Done = false; }
+
+  function renderPractice() {
+    const fl = getFiltered(G_LIST, pState.filter); if (pState.idx >= fl.length) pState.idx = 0; const prob = fl[pState.idx];
+    buildFilterBar('practiceFilters', G_LIST, pState.filter, f => { pState.filter = f; pState.idx = 0; resetPracticeProblem(); renderPractice(); });
+    document.getElementById('practiceSelect').innerHTML = fl.map((p, i) => `<option value="${i}" ${i === pState.idx ? 'selected' : ''}>${p.id} · ${p.title}</option>`).join('');
+    document.getElementById('pTitle').textContent = `Taller · ${prob.title}`;
+    document.getElementById('pProgressPill').textContent = pState.s3Done ? '✅ ¡Completado!' : `Etapa ${pState.stage} de 3`;
+    document.getElementById('pStatement').textContent = prob.text;
+    document.getElementById('pSvgBox').innerHTML = renderSceneSVG(prob, { hideSideTags: pState.stage === 1 });
+
+    document.getElementById('pStage1').className = `stage-box ${pState.stage === 1 ? 'active-stage' : 'done-stage'}`;
+    document.getElementById('pS1Status').textContent = pState.stage > 1 ? '✅ Listo' : 'En curso';
+    const vertExp = prob.angPos === 'top' ? 'CA' : 'CO', horzExp = prob.angPos === 'top' ? 'CO' : 'CA';
+    const s1Chips = [
+      { id: 'CO', lbl: 'CO (Opuesto)', cls: 'ch-co', used: (vertExp === 'CO' && pState.s1Filled.vert) || (horzExp === 'CO' && pState.s1Filled.horz) },
+      { id: 'CA', lbl: 'CA (Adyacente)', cls: 'ch-ca', used: (vertExp === 'CA' && pState.s1Filled.vert) || (horzExp === 'CA' && pState.s1Filled.horz) },
+      { id: 'H',  lbl: 'H (Hipotenusa)', cls: 'ch-h', used: pState.s1Filled.hyp }
+    ];
+    document.getElementById('pS1Chips').innerHTML = s1Chips.map(c => `<div class="drag-chip ${c.cls} ${c.used ? 'used' : ''} ${pState.selectedChip === c.id ? 'selected' : ''}" data-stage="1" data-val="${c.id}">${c.lbl}</div>`).join('');
+    document.getElementById('pS1Slots').innerHTML = `
+      <div class="slot-group"><div class="slot-desc">Lado vertical</div><div class="drop-slot ${pState.s1Filled.vert ? 'filled' : ''}" data-stage="1" data-slot="vert" data-expect="${vertExp}">${pState.s1Filled.vert ? vertExp : '?'}</div></div>
+      <div class="slot-group"><div class="slot-desc">Lado horizontal</div><div class="drop-slot ${pState.s1Filled.horz ? 'filled' : ''}" data-stage="1" data-slot="horz" data-expect="${horzExp}">${pState.s1Filled.horz ? horzExp : '?'}</div></div>
+      <div class="slot-group"><div class="slot-desc">Hipotenusa</div><div class="drop-slot ${pState.s1Filled.hyp ? 'filled' : ''}" data-stage="1" data-slot="hyp" data-expect="H">${pState.s1Filled.hyp ? 'H' : '?'}</div></div>`;
+
+    document.getElementById('pStage2').className = `stage-box ${pState.stage < 2 ? 'locked-stage' : pState.stage === 2 ? 'active-stage' : 'done-stage'}`;
+    document.getElementById('pS2Status').textContent = pState.stage < 2 ? 'Bloqueado' : pState.stage > 2 ? '✅ Listo' : 'En curso';
+    document.querySelectorAll('#pRatioBtns .ratio-choice-btn').forEach(btn => {
+      btn.classList.remove('correct', 'wrong');
+      if (pState.s2RatioOk && btn.dataset.r === prob.ratio) btn.classList.add('correct');
+      btn.onclick = () => {
+        if (pState.stage !== 2 || pState.s2RatioOk) return;
+        if (btn.dataset.r === prob.ratio) { sfxOk(); pState.s2RatioOk = true; renderPractice(); }
+        else { sfxErr(); btn.classList.add('wrong'); setTimeout(() => btn.classList.remove('wrong'), 500); }
+      };
+    });
+
+    document.getElementById('pS2BuilderWrap').style.display = pState.s2RatioOk ? 'block' : 'none';
+    if (pState.s2RatioOk) {
+      const expNum = prob.unknownPos === 'num' ? 'x' : String(prob.knownVal), expDen = prob.unknownPos === 'den' ? 'x' : String(prob.knownVal), expAng = `${prob.theta}°`, rm = RATIO_META[prob.ratio];
+      const s2Chips = [
+        { val: expAng, cls: 'ch-ang', used: pState.s2Filled.ang },
+        { val: String(prob.knownVal), cls: 'ch-ca', used: (expNum === String(prob.knownVal) && pState.s2Filled.num) || (expDen === String(prob.knownVal) && pState.s2Filled.den) },
+        { val: 'x', cls: 'ch-co', used: (expNum === 'x' && pState.s2Filled.num) || (expDen === 'x' && pState.s2Filled.den) }
+      ];
+      document.getElementById('pS2Chips').innerHTML = s2Chips.map(c => `<div class="drag-chip ${c.cls} ${c.used ? 'used' : ''} ${pState.selectedChip === c.val ? 'selected' : ''}" data-stage="2" data-val="${c.val}">${c.val}</div>`).join('');
+      document.getElementById('pEqBuilder').innerHTML = `<span style="color:${rm.color}">${rm.short}(</span><span class="drop-slot ${pState.s2Filled.ang ? 'filled' : ''}" data-stage="2" data-slot="ang" data-expect="${expAng}" style="min-width:54px;">${pState.s2Filled.ang ? expAng : 'θ'}</span><span style="color:${rm.color}">)</span> = ${fracHTML(`<span class="drop-slot ${pState.s2Filled.num ? 'filled' : ''}" data-stage="2" data-slot="num" data-expect="${expNum}" style="min-width:54px;">${pState.s2Filled.num ? expNum : rm.numName}</span>`, `<span class="drop-slot ${pState.s2Filled.den ? 'filled' : ''}" data-stage="2" data-slot="den" data-expect="${expDen}" style="min-width:54px;">${pState.s2Filled.den ? expDen : rm.denName}</span>`)}`;
+    }
+
+    document.getElementById('pStage3').className = `stage-box ${pState.stage < 3 ? 'locked-stage' : pState.s3Done ? 'done-stage' : 'active-stage'}`;
+    document.getElementById('pS3Status').textContent = pState.stage < 3 ? 'Bloqueado' : pState.s3Done ? '✅ Resuelto' : 'En curso';
+    const rm = RATIO_META[prob.ratio], trigExpr = `${rm.short}(${prob.theta}°)`;
+    const opts = [{ key: 'mul', html: `x = ${prob.knownVal} × ${trigExpr}` }, { key: 'div1', html: `x = ${fracHTML(prob.knownVal, trigExpr)}` }, { key: 'div2', html: `x = ${fracHTML(trigExpr, prob.knownVal)}` }];
+    const correctKey = prob.unknownPos === 'num' ? 'mul' : 'div1';
+    const isoEl = document.getElementById('pIsoOptions');
+    isoEl.innerHTML = opts.map(o => `<button type="button" class="iso-btn ${pState.s3IsoOk && o.key === correctKey ? 'correct' : ''}" data-k="${o.key}">${o.html}</button>`).join('');
+    isoEl.querySelectorAll('.iso-btn').forEach(b => b.onclick = () => {
+      if (pState.stage !== 3 || pState.s3IsoOk) return;
+      if (b.dataset.k === correctKey) { sfxOk(); pState.s3IsoOk = true; renderPractice(); }
+      else { sfxErr(); b.classList.add('wrong'); setTimeout(() => b.classList.remove('wrong'), 500); }
+    });
+    document.getElementById('pCalcWrap').style.display = pState.s3IsoOk ? 'block' : 'none';
+    if (!pState.s3Done) document.getElementById('pFeedback').className = 'feedback-box';
+    bindPracticeDragAndTap();
+  }
+
+  function tryPlacePracticeChip(stage, val, slotEl) {
+    if (!slotEl || slotEl.classList.contains('filled') || String(slotEl.dataset.stage) !== String(stage)) return;
+    if (val === slotEl.dataset.expect) {
+      sfxOk(); pState.selectedChip = null;
+      if (stage === 1) { pState.s1Filled[slotEl.dataset.slot] = true; if (pState.s1Filled.vert && pState.s1Filled.horz && pState.s1Filled.hyp) pState.stage = 2; }
+      else if (stage === 2) { pState.s2Filled[slotEl.dataset.slot] = true; if (pState.s2Filled.ang && pState.s2Filled.num && pState.s2Filled.den) pState.stage = 3; }
+      renderPractice();
+    } else { sfxErr(); slotEl.classList.add('shake'); setTimeout(() => slotEl.classList.remove('shake'), 360); }
+  }
+
+  const ghost = document.getElementById('dragGhost');
+  function bindPracticeDragAndTap() {
+    document.querySelectorAll('#tab-practice .drag-chip:not(.used)').forEach(chip => {
+      chip.onpointerdown = e => {
+        e.preventDefault(); const val = chip.dataset.val, stg = Number(chip.dataset.stage), sx = e.clientX, sy = e.clientY; let moved = false;
+        chip.setPointerCapture(e.pointerId);
+        const onMove = ev => {
+          if (Math.hypot(ev.clientX - sx, ev.clientY - sy) > 6) {
+            moved = true; ghost.textContent = chip.textContent; ghost.style.display = 'block'; ghost.style.left = ev.clientX + 'px'; ghost.style.top = ev.clientY + 'px';
+            document.querySelectorAll('#tab-practice .drop-slot').forEach(s => s.classList.remove('over'));
+            const hit = document.elementFromPoint(ev.clientX, ev.clientY)?.closest('.drop-slot');
+            if (hit && !hit.classList.contains('filled')) hit.classList.add('over');
+          }
+        };
+        const onUp = ev => {
+          chip.removeEventListener('pointermove', onMove); chip.removeEventListener('pointerup', onUp); chip.removeEventListener('pointercancel', onUp);
+          ghost.style.display = 'none'; document.querySelectorAll('#tab-practice .drop-slot').forEach(s => s.classList.remove('over'));
+          if (moved) { const hit = document.elementFromPoint(ev.clientX, ev.clientY)?.closest('.drop-slot'); if (hit) tryPlacePracticeChip(stg, val, hit); }
+          else { sfxClick(); pState.selectedChip = pState.selectedChip === val ? null : val; renderPractice(); }
+        };
+        chip.addEventListener('pointermove', onMove); chip.addEventListener('pointerup', onUp); chip.addEventListener('pointercancel', onUp);
+      };
+    });
+    document.querySelectorAll('#tab-practice .drop-slot:not(.filled)').forEach(slot => {
+      slot.onclick = () => { if (pState.selectedChip) tryPlacePracticeChip(Number(slot.dataset.stage), pState.selectedChip, slot); };
+    });
+  }
+
+  document.getElementById('pCheckAns').addEventListener('click', () => {
+    const prob = getFiltered(G_LIST, pState.filter)[pState.idx], val = parseFloat(document.getElementById('pAnsInput').value), fb = document.getElementById('pFeedback');
+    if (isNaN(val)) { sfxErr(); fb.className = 'feedback-box show warn'; fb.textContent = '⚠️ Escribe un número antes de comprobar.'; return; }
+    if (Math.abs(val - prob.ans) <= 0.05) { sfxOk(); pState.s3Done = true; renderPractice(); fb.className = 'feedback-box show ok'; fb.innerHTML = `🎉 ¡Excelente! <b>x ≈ ${fmt(prob.ans, 2)} ${prob.unit}</b>.`; }
+    else { sfxErr(); fb.className = 'feedback-box show err'; fb.textContent = `❌ Casi. Revisa usando ${RATIO_META[prob.ratio].short}(${prob.theta}°) ≈ ${fmt4(prob.trigVal)}.`; }
+  });
+  document.getElementById('practiceSelect').addEventListener('change', e => { pState.idx = Number(e.target.value); resetPracticeProblem(); document.getElementById('pAnsInput').value = ''; renderPractice(); });
+  document.getElementById('pPrev').addEventListener('click', () => { sfxClick(); const fl = getFiltered(G_LIST, pState.filter); pState.idx = (pState.idx - 1 + fl.length) % fl.length; resetPracticeProblem(); document.getElementById('pAnsInput').value = ''; renderPractice(); });
+  document.getElementById('pNext').addEventListener('click', () => { sfxClick(); const fl = getFiltered(G_LIST, pState.filter); pState.idx = (pState.idx + 1) % fl.length; resetPracticeProblem(); document.getElementById('pAnsInput').value = ''; renderPractice(); });
+  document.getElementById('pRand').addEventListener('click', () => { sfxClick(); const fl = getFiltered(G_LIST, pState.filter); pState.idx = Math.floor(Math.random() * fl.length); resetPracticeProblem(); document.getElementById('pAnsInput').value = ''; renderPractice(); });
+
+  /* PESTAÑA 4: MODO RETO */
+  const STORE_KEY = 'trig_app_challenge_v1';
+  const cState = { filter: 'all', idx: 0, score: 0, streak: 0, solved: {} };
+  function loadProgress() { try { const raw = localStorage.getItem(STORE_KEY); if (raw) { const d = JSON.parse(raw); cState.score = Number(d.score) || 0; cState.streak = Number(d.streak) || 0; cState.solved = d.solved || {}; } } catch (e) {} }
+  function saveProgress() { try { localStorage.setItem(STORE_KEY, JSON.stringify({ score: cState.score, streak: cState.streak, solved: cState.solved })); } catch (e) {} }
+  function clearChallengeFeedback() { document.getElementById('cFeedback').className = 'feedback-box'; document.getElementById('cHintBox').className = 'feedback-box warn'; document.getElementById('cSolBox').style.display = 'none'; document.getElementById('cAnsInput').value = ''; }
+
+  function renderChallenge() {
+    const fl = getFiltered(C_LIST, cState.filter); if (cState.idx >= fl.length) cState.idx = 0; const prob = fl[cState.idx];
+    document.getElementById('cScore').textContent = cState.score;
+    document.getElementById('cStreak').textContent = cState.streak;
+    document.getElementById('cDoneCount').textContent = `${Object.keys(cState.solved).length} / ${C_LIST.length}`;
+    buildFilterBar('challengeFilters', C_LIST, cState.filter, f => { cState.filter = f; cState.idx = 0; clearChallengeFeedback(); renderChallenge(); });
+    document.getElementById('challengeSelect').innerHTML = fl.map((p, i) => `<option value="${i}" ${i === cState.idx ? 'selected' : ''}>${cState.solved[p.id] ? '✅ ' : ''}${p.id} · ${p.title}</option>`).join('');
+    document.getElementById('cTitle').textContent = `${prob.id} · ${prob.title}`;
+    document.getElementById('cSolvedBadge').style.display = cState.solved[prob.id] ? 'inline-flex' : 'none';
+    document.getElementById('cStatement').textContent = prob.text;
+    document.getElementById('cUnitLbl').textContent = prob.unit;
+    document.getElementById('cSvgBox').innerHTML = renderSceneSVG(prob);
+  }
+
+  document.getElementById('cCheckBtn').addEventListener('click', () => {
+    const prob = getFiltered(C_LIST, cState.filter)[cState.idx], val = parseFloat(document.getElementById('cAnsInput').value), fb = document.getElementById('cFeedback');
+    if (isNaN(val)) { sfxErr(); fb.className = 'feedback-box show warn'; fb.textContent = '⚠️ Escribe tu respuesta numérica antes de verificar.'; return; }
+    if (Math.abs(val - prob.ans) <= 0.05) {
+      sfxOk();
+      if (!cState.solved[prob.id]) { cState.solved[prob.id] = true; cState.score += 10; cState.streak += 1; saveProgress(); }
+      renderChallenge(); fb.className = 'feedback-box show ok'; fb.innerHTML = `🏆 ¡Correcto! <b>x ≈ ${fmt(prob.ans, 2)} ${prob.unit}</b> (+10 pts).`;
+    } else { sfxErr(); cState.streak = 0; saveProgress(); renderChallenge(); fb.className = 'feedback-box show err'; fb.textContent = '❌ Respuesta incorrecta. Revisa SOH-CAH-TOA o pulsa 💡 Ver pista.'; }
+  });
+  document.getElementById('cHintBtn').addEventListener('click', () => {
+    sfxClick(); const prob = getFiltered(C_LIST, cState.filter)[cState.idx], rm = RATIO_META[prob.ratio], hb = document.getElementById('cHintBox');
+    hb.className = 'feedback-box show warn'; hb.innerHTML = `💡 <b>Pista:</b> Usa <b>${rm.name}</b> (${rm.numName} / ${rm.denName}). Como x queda en el <b>${prob.unknownPos === 'num' ? 'numerador' : 'denominador'}</b>, debes <b>${prob.unknownPos === 'num' ? 'multiplicar' : 'dividir'}</b>.`;
+  });
+  document.getElementById('cSolBtn').addEventListener('click', () => {
+    sfxClick(); const prob = getFiltered(C_LIST, cState.filter)[cState.idx], sb = document.getElementById('cSolBox');
+    sb.style.display = 'block'; sb.innerHTML = `<div class="steps-list">${buildSolutionStepsHTML(prob, 4)}</div>`;
+  });
+  document.getElementById('challengeSelect').addEventListener('change', e => { cState.idx = Number(e.target.value); clearChallengeFeedback(); renderChallenge(); });
+  document.getElementById('cPrev').addEventListener('click', () => { sfxClick(); const fl = getFiltered(C_LIST, cState.filter); cState.idx = (cState.idx - 1 + fl.length) % fl.length; clearChallengeFeedback(); renderChallenge(); });
+  document.getElementById('cNext').addEventListener('click', () => { sfxClick(); const fl = getFiltered(C_LIST, cState.filter); cState.idx = (cState.idx + 1) % fl.length; clearChallengeFeedback(); renderChallenge(); });
+  document.getElementById('cRand').addEventListener('click', () => { sfxClick(); const fl = getFiltered(C_LIST, cState.filter); cState.idx = Math.floor(Math.random() * fl.length); clearChallengeFeedback(); renderChallenge(); });
+  document.getElementById('cResetProgBtn').addEventListener('click', () => { sfxClick(); document.getElementById('cConfirmReset').classList.toggle('show'); });
+  document.getElementById('cConfirmNo').addEventListener('click', () => { sfxClick(); document.getElementById('cConfirmReset').classList.remove('show'); });
+  document.getElementById('cConfirmYes').addEventListener('click', () => { sfxClick(); cState.score = 0; cState.streak = 0; cState.solved = {}; saveProgress(); document.getElementById('cConfirmReset').classList.remove('show'); clearChallengeFeedback(); renderChallenge(); });
+
+  /* CALCULADORA */
+  const calcModal = document.getElementById('calcModal'), calcExprEl = document.getElementById('calcExpr'), calcResEl = document.getElementById('calcRes'); let calcStr = '';
+  const openCalc = () => { sfxClick(); calcModal.classList.add('open'); }, closeCalc = () => { sfxClick(); calcModal.classList.remove('open'); };
+  ['btnOpenCalc', 'pOpenCalc', 'cOpenCalc'].forEach(id => document.getElementById(id).addEventListener('click', openCalc));
+  document.getElementById('btnCloseCalc').addEventListener('click', closeCalc);
+  calcModal.addEventListener('click', e => { if (e.target === calcModal) closeCalc(); });
+  document.getElementById('calcKeys').addEventListener('click', e => {
+    const btn = e.target.closest('.c-key'); if (!btn) return; sfxClick(); const k = btn.dataset.k;
+    if (k === 'C') { calcStr = ''; calcExprEl.textContent = ''; calcResEl.textContent = '0'; }
+    else if (k === 'DEL') { calcStr = /(sen|cos|tan)\($/.test(calcStr) ? calcStr.slice(0, -4) : calcStr.slice(0, -1); calcExprEl.textContent = calcStr; }
+    else if (k === '=') {
+      if (!calcStr) return;
+      try {
+        let s = calcStr.trim(); const o = (s.match(/\(/g) || []).length, c = (s.match(/\)/g) || []).length; if (o > c) s += ')'.repeat(o - c);
+        const safe = s.replace(/sen\(/g, 'S(').replace(/cos\(/g, 'C(').replace(/tan\(/g, 'T(');
+        if (!/^[0-9+\-*/().SCT\s]+$/.test(safe)) throw new Error('Err');
+        const r = new Function('S', 'C', 'T', `return (${safe});`)(d => Math.sin(d * Math.PI / 180), d => Math.cos(d * Math.PI / 180), d => Math.tan(d * Math.PI / 180));
+        if (!isFinite(r)) throw new Error('Err');
+        calcExprEl.textContent = calcStr + ' ='; calcStr = Number(r.toFixed(4)).toString(); calcResEl.textContent = calcStr;
+      } catch (err) { calcResEl.textContent = 'Error'; }
+    } else { calcStr += k; calcExprEl.textContent = calcStr; }
+  });
+
+  /* PESTAÑAS, TEMA, SONIDO Y PANTALLA COMPLETA */
+  document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => {
+    sfxClick();
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active'); document.getElementById(`tab-${btn.dataset.tab}`).classList.add('active');
+  }));
+  document.getElementById('btnSound').addEventListener('click', e => { soundOn = !soundOn; e.currentTarget.textContent = soundOn ? '🔊' : '🔇'; });
+  document.getElementById('btnTheme').addEventListener('click', () => {
+    sfxClick();
+    document.documentElement.setAttribute('data-theme', document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    renderUnitCircle(); renderGuided(); renderPractice(); renderChallenge();
+  });
+  document.getElementById('btnFull').addEventListener('click', () => {
+    sfxClick();
+    try { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.()?.catch(() => {}); else document.exitFullscreen?.()?.catch(() => {}); } catch (e) {}
+  });
+
+  loadProgress(); applyUiScale(); renderUnitCircle(); renderGuided(); renderPractice(); renderChallenge();
+})();
+</script>
+</body>
+</html>
